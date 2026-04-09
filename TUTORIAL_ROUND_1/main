@@ -1,0 +1,20 @@
+from trader_round0_two_products import Trader, TradingState, OrderDepth
+
+if __name__ == "__main__":
+    # Create a mock TradingState for testing
+    state = TradingState(
+        traderData="",
+        timestamp=0,
+        listings={},
+        order_depths={"EMERALDS": OrderDepth()},
+        own_trades={},
+        market_trades={},
+        position={"EMERALDS": 0},
+        observations=None,
+    )
+    
+    trader = Trader()
+    result, conversions, trader_data = trader.run(state)
+    print("Orders:", result)
+    print("Conversions:", conversions)
+    print("Trader data:", trader_data)
