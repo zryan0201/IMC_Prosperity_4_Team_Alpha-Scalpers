@@ -37,7 +37,7 @@ source backtester/.venv/bin/activate
 ### 1. Check exact public-day replay
 
 ```bash
-python "round 4/round4_backtester.py" exact /absolute/path/to/your_trader.py --match-trades worse
+python "ROUND_4/round4_backtester.py" exact /absolute/path/to/your_trader.py --match-trades worse
 ```
 
 Use `worse` as the default because it is the most honest local fill mode for decision-making.
@@ -45,7 +45,7 @@ Use `worse` as the default because it is the most honest local fill mode for dec
 ### 2. Check generalization
 
 ```bash
-python "round 4/round4_backtester.py" generalization /absolute/path/to/your_trader.py --with-fills
+python "ROUND_4/round4_backtester.py" generalization /absolute/path/to/your_trader.py --with-fills
 ```
 
 This is the most important command.
@@ -63,10 +63,10 @@ If a trader has a flashy mean but a weak worst day or huge fill dependence, we s
 ### 3. Run Monte Carlo robustness
 
 ```bash
-python "round 4/round4_backtester.py" mc /absolute/path/to/your_trader.py --sessions 100 --sample-sessions 10
+python "ROUND_4/round4_backtester.py" mc /absolute/path/to/your_trader.py --sessions 100 --sample-sessions 10
 ```
 
-This writes a normal MC bundle plus our Round 4-specific dashboard into `round 4/results/...`
+This writes a normal MC bundle plus our Round 4-specific dashboard into `ROUND_4/results/...`
 
 The most useful output files are:
 
@@ -82,7 +82,7 @@ The most useful output files are:
 ### Fill sensitivity
 
 ```bash
-python "round 4/round4_backtester.py" fills /absolute/path/to/your_trader.py
+python "ROUND_4/round4_backtester.py" fills /absolute/path/to/your_trader.py
 ```
 
 This runs:
@@ -96,13 +96,13 @@ We should prefer traders whose ranking does not collapse when moving from `all` 
 ### Counterparty analysis
 
 ```bash
-python "round 4/round4_backtester.py" counterparty
+python "ROUND_4/round4_backtester.py" counterparty
 ```
 
 Or for a smaller slice:
 
 ```bash
-python "round 4/round4_backtester.py" counterparty --symbols HYDROGEL_PACK,VELVETFRUIT_EXTRACT,VEV_4000
+python "ROUND_4/round4_backtester.py" counterparty --symbols HYDROGEL_PACK,VELVETFRUIT_EXTRACT,VEV_4000
 ```
 
 This summarizes markouts, pair flow, and which `Mark xx` participants appear more informative in the public data.
@@ -110,13 +110,13 @@ This summarizes markouts, pair flow, and which `Mark xx` participants appear mor
 ### Compare with an official submission log
 
 ```bash
-python "round 4/round4_backtester.py" compare-official /absolute/path/to/your_trader.py /absolute/path/to/submission.log --timeline official
+python "ROUND_4/round4_backtester.py" compare-official /absolute/path/to/your_trader.py /absolute/path/to/submission.log --timeline official
 ```
 
 If you want a simple HTML summary for the local and official logs:
 
 ```bash
-python "round 4/round4_backtester.py" compare-official /absolute/path/to/your_trader.py /absolute/path/to/submission.log --timeline official --dashboard
+python "ROUND_4/round4_backtester.py" compare-official /absolute/path/to/your_trader.py /absolute/path/to/submission.log --timeline official --dashboard
 ```
 
 ## Recommended workflow
@@ -146,15 +146,15 @@ That is important because independent perturbations for the voucher chain make t
 All generated files are written under:
 
 ```text
-round 4/results/
+ROUND_4/results/
 ```
 
 ## Quick smoke-test example
 
 ```bash
 source backtester/.venv/bin/activate
-python "round 4/round4_backtester.py" generalization "/absolute/path/to/your_trader.py"
-python "round 4/round4_backtester.py" mc "/absolute/path/to/your_trader.py" --sessions 20 --sample-sessions 5
+python "ROUND_4/round4_backtester.py" generalization "/absolute/path/to/your_trader.py"
+python "ROUND_4/round4_backtester.py" mc "/absolute/path/to/your_trader.py" --sessions 20 --sample-sessions 5
 ```
 
 If both commands succeed, your local setup is ready.
