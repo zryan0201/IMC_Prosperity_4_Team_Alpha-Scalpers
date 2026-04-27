@@ -1,0 +1,4 @@
+profile,fill_model,day,total_pnl
+simulator,queue_risk,0,3179.5
+simulator,queue_risk,1,-2841.5
+simulator,queue_risk,2,12047.0

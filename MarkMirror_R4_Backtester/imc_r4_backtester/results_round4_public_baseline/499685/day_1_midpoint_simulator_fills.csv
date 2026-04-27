@@ -1,0 +1,2 @@
+timestamp,product,side,price,quantity,liquidity,model,buyer,seller,markout_next_mid,spread_capture,rationale
+12800,VELVETFRUIT_EXTRACT,BUY,5241,16,aggressive,midpoint,SUBMISSION,BOOK,-1.5,-2.5,crossed_displayed_ask

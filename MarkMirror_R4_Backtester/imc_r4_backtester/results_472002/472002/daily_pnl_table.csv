@@ -1,0 +1,13 @@
+profile,fill_model,day,total_pnl
+simulator,optimistic,0,3179.5
+simulator,optimistic,1,-2771.0
+simulator,optimistic,2,12042.0
+simulator,conservative,0,3179.5
+simulator,conservative,1,-2841.5
+simulator,conservative,2,12047.0
+simulator,midpoint,0,2922.0
+simulator,midpoint,1,-3178.0
+simulator,midpoint,2,11861.0
+simulator,queue_risk,0,3179.5
+simulator,queue_risk,1,-2841.5
+simulator,queue_risk,2,12047.0

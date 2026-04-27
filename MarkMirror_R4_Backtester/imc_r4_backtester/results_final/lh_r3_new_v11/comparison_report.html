@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IMC Round 4 Backtest Report</title>
+  <style>
+    body { font-family: Menlo, monospace; margin: 24px; background: #f6f1e8; color: #1d1b19; }
+    h1 { margin-top: 0; }
+    pre { white-space: pre-wrap; background: #fffdf8; padding: 16px; border: 1px solid #d8cfbf; }
+  </style>
+</head>
+<body>
+  <h1>IMC Round 4 Backtest Report</h1>
+  <pre>{
+  "trader": "/Users/huang/Documents/New project/lh_r3_new_v11.py",
+  "data_dir": "/Users/huang/Desktop/imc/ROUND_4 Data",
+  "daily_table": [
+    {
+      "fill_model": "optimistic",
+      "day": 1,
+      "total_pnl": 59663.0
+    },
+    {
+      "fill_model": "optimistic",
+      "day": 2,
+      "total_pnl": 47704.0
+    },
+    {
+      "fill_model": "optimistic",
+      "day": 3,
+      "total_pnl": 68510.0
+    },
+    {
+      "fill_model": "conservative",
+      "day": 1,
+      "total_pnl": 59444.0
+    },
+    {
+      "fill_model": "conservative",
+      "day": 2,
+      "total_pnl": 47510.0
+    },
+    {
+      "fill_model": "conservative",
+      "day": 3,
+      "total_pnl": 68482.0
+    },
+    {
+      "fill_model": "midpoint",
+      "day": 1,
+      "total_pnl": 56951.0
+    },
+    {
+      "fill_model": "midpoint",
+      "day": 2,
+      "total_pnl": 45022.0
+    },
+    {
+      "fill_model": "midpoint",
+      "day": 3,
+      "total_pnl": 65605.0
+    },
+    {
+      "fill_model": "queue_risk",
+      "day": 1,
+      "total_pnl": 59444.0
+    },
+    {
+      "fill_model": "queue_risk",
+      "day": 2,
+      "total_pnl": 47510.0
+    },
+    {
+      "fill_model": "queue_risk",
+      "day": 3,
+      "total_pnl": 68482.0
+    }
+  ],
+  "model_totals": {
+    "conservative": 175436.0,
+    "midpoint": 167578.0,
+    "optimistic": 175877.0,
+    "queue_risk": 175436.0
+  },
+  "old_backtester_comparison": {
+    "available": true,
+    "days": [
+      {
+        "day": 1,
+        "total_pnl": 0.0
+      },
+      {
+        "day": 2,
+        "total_pnl": 0.0
+      },
+      {
+        "day": 3,
+        "total_pnl": 0.0
+      }
+    ],
+    "total_pnl": 0.0,
+    "match_mode": "worse"
+  },
+  "diagnosis": {
+    "observed_issues": [
+      "Old backtester can consume same-timestamp market trades after the trader has already seen them, which is a lookahead path for trade-flow-driven logic.",
+      "Old risk enforcement cancels the entire product book instead of clipping incrementally, distorting both inventory and fill opportunity.",
+      "Old matching uses market trades as direct substitute liquidity at our limit price, which is optimistic for passive quotes and queue position.",
+      "Old activity logs are marked before matching, so the path of inventory and PnL can lag execution mechanics."
+    ],
+    "default_recommendation": "Use the queue_risk model for research and compare against optimistic/conservative bounds to measure fill fragility."
+  },
+  "model_results": {
+    "optimistic": {
+      "days": [
+        {
+          "day": 1,
+          "total_pnl": 59663.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2029122.0,
+              "position": -200,
+              "avg_cost": 10010.632588,
+              "realized_pnl": 26995.482346,
+              "unrealized_pnl": -873.482346,
+              "total_pnl": 26122.0,
+              "turnover": 16210446.0,
+              "trade_count": 160
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1084006.0,
+              "position": -200,
+              "avg_cost": 5256.7993,
+              "realized_pnl": 32646.14,
+              "unrealized_pnl": -1740.14,
+              "total_pnl": 30906.0,
+              "turnover": 46977278.0,
+              "trade_count": 603
+            },
+            "VEV_4000": {
+              "cash": -30268.0,
+              "position": 26,
+              "avg_cost": 1250.528781,
+              "realized_pnl": 2245.748306,
+              "unrealized_pnl": 389.251694,
+              "total_pnl": 2635.0,
+              "turnover": 369894.0,
+              "trade_count": 143
+            }
+          }
+        },
+        {
+          "day": 2,
+          "total_pnl": 47704.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2037291.0,
+              "position": -200,
+              "avg_cost": 10009.555163,
+              "realized_pnl": 35379.967355,
+              "unrealized_pnl": -88.967355,
+              "total_pnl": 35291.0,
+              "turnover": 21383981.0,
+              "trade_count": 202
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1069127.0,
+              "position": -200,
+              "avg_cost": 5254.177323,
+              "realized_pnl": 18291.535388,
+              "unrealized_pnl": -8264.535388,
+              "total_pnl": 10027.0,
+              "turnover": 21969947.0,
+              "trade_count": 283
+            },
+            "VEV_4000": {
+              "cash": -11859.0,
+              "position": 11,
+              "avg_cost": 1255.916667,
+              "realized_pnl": 1956.083333,
+              "unrealized_pnl": 429.916667,
+              "total_pnl": 2386.0,
+              "turnover": 304959.0,
+              "trade_count": 121
+            }
+          }
+        },
+        {
+          "day": 3,
+          "total_pnl": 68510.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": -1663867.0,
+              "position": 170,
+              "avg_cost": 9962.9776,
+              "realized_pnl": 29839.192,
+              "unrealized_pnl": 6463.808,
+              "total_pnl": 36303.0,
+              "turnover": 18500679.0,
+              "trade_count": 184
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": -1016469.0,
+              "position": 200,
+              "avg_cost": 5244.515125,
+              "realized_pnl": 32434.025,
+              "unrealized_pnl": -2503.025,
+              "total_pnl": 29931.0,
+              "turnover": 30634887.0,
+              "trade_count": 392
+            },
+            "VEV_4000": {
+              "cash": -2652.0,
+              "position": 4,
+              "avg_cost": 1245.025492,
+              "realized_pnl": 2328.101966,
+              "unrealized_pnl": -52.101966,
+              "total_pnl": 2276.0,
+              "turnover": 322252.0,
+              "trade_count": 134
+            }
+          }
+        }
+      ],
+      "total_pnl": 175877.0
+    },
+    "conservative": {
+      "days": [
+        {
+          "day": 1,
+          "total_pnl": 59444.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2029122.0,
+              "position": -200,
+              "avg_cost": 10010.704643,
+              "realized_pnl": 26981.071448,
+              "unrealized_pnl": -859.071448,
+              "total_pnl": 26122.0,
+              "turnover": 16130454.0,
+              "trade_count": 158
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1083955.0,
+              "position": -200,
+              "avg_cost": 5256.7993,
+              "realized_pnl": 32595.14,
+              "unrealized_pnl": -1740.14,
+              "total_pnl": 30855.0,
+              "turnover": 46452341.0,
+              "trade_count": 581
+            },
+            "VEV_4000": {
+              "cash": -30436.0,
+              "position": 26,
+              "avg_cost": 1251.131678,
+              "realized_pnl": 2093.423631,
+              "unrealized_pnl": 373.576369,
+              "total_pnl": 2467.0,
+              "turnover": 362454.0,
+              "trade_count": 141
+            }
+          }
+        },
+        {
+          "day": 2,
+          "total_pnl": 47510.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2037291.0,
+              "position": -200,
+              "avg_cost": 10009.555163,
+              "realized_pnl": 35379.967355,
+              "unrealized_pnl": -88.967355,
+              "total_pnl": 35291.0,
+              "turnover": 21383981.0,
+              "trade_count": 202
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1069117.0,
+              "position": -200,
+              "avg_cost": 5254.175533,
+              "realized_pnl": 18281.893385,
+              "unrealized_pnl": -8264.893385,
+              "total_pnl": 10017.0,
+              "turnover": 21150119.0,
+              "trade_count": 257
+            },
+            "VEV_4000": {
+              "cash": -6863.0,
+              "position": 7,
+              "avg_cost": 1259.5,
+              "realized_pnl": 1953.5,
+              "unrealized_pnl": 248.5,
+              "total_pnl": 2202.0,
+              "turnover": 299963.0,
+              "trade_count": 118
+            }
+          }
+        },
+        {
+          "day": 3,
+          "total_pnl": 68482.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": -1663912.0,
+              "position": 170,
+              "avg_cost": 9962.9776,
+              "realized_pnl": 29794.192,
+              "unrealized_pnl": 6463.808,
+              "total_pnl": 36258.0,
+              "turnover": 18440670.0,
+              "trade_count": 183
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": -1016431.0,
+              "position": 200,
+              "avg_cost": 5244.425,
+              "realized_pnl": 32454.0,
+              "unrealized_pnl": -2485.0,
+              "total_pnl": 29969.0,
+              "turnover": 30046931.0,
+              "trade_count": 370
+            },
+            "VEV_4000": {
+              "cash": 1023.0,
+              "position": 1,
+              "avg_cost": 1247.222769,
+              "realized_pnl": 2270.222769,
+              "unrealized_pnl": -15.222769,
+              "total_pnl": 2255.0,
+              "turnover": 318577.0,
+              "trade_count": 133
+            }
+          }
+        }
+      ],
+      "total_pnl": 175436.0
+    },
+    "midpoint": {
+      "days": [
+        {
+          "day": 1,
+          "total_pnl": 56951.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2028928.0,
+              "position": -200,
+              "avg_cost": 10010.156303,
+              "realized_pnl": 26896.739394,
+              "unrealized_pnl": -968.739394,
+              "total_pnl": 25928.0,
+              "turnover": 16050324.0,
+              "trade_count": 157
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1084123.0,
+              "position": -200,
+              "avg_cost": 5256.331696,
+              "realized_pnl": 32856.6608,
+              "unrealized_pnl": -1833.6608,
+              "total_pnl": 31023.0,
+              "turnover": 46851717.0,
+              "trade_count": 551
+            }
+          }
+        },
+        {
+          "day": 2,
+          "total_pnl": 45022.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2037275.0,
+              "position": -200,
+              "avg_cost": 10009.475163,
+              "realized_pnl": 35379.967355,
+              "unrealized_pnl": -104.967355,
+              "total_pnl": 35275.0,
+              "turnover": 21383965.0,
+              "trade_count": 202
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1068847.0,
+              "position": -200,
+              "avg_cost": 5253.593129,
+              "realized_pnl": 18128.374121,
+              "unrealized_pnl": -8381.374121,
+              "total_pnl": 9747.0,
+              "turnover": 20572225.0,
+              "trade_count": 231
+            }
+          }
+        },
+        {
+          "day": 3,
+          "total_pnl": 65605.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": -1664038.0,
+              "position": 170,
+              "avg_cost": 9962.7776,
+              "realized_pnl": 29634.192,
+              "unrealized_pnl": 6497.808,
+              "total_pnl": 36132.0,
+              "turnover": 18300590.0,
+              "trade_count": 180
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": -1016927.0,
+              "position": 200,
+              "avg_cost": 5244.425,
+              "realized_pnl": 31958.0,
+              "unrealized_pnl": -2485.0,
+              "total_pnl": 29473.0,
+              "turnover": 28860429.0,
+              "trade_count": 333
+            }
+          }
+        }
+      ],
+      "total_pnl": 167578.0
+    },
+    "queue_risk": {
+      "days": [
+        {
+          "day": 1,
+          "total_pnl": 59444.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2029122.0,
+              "position": -200,
+              "avg_cost": 10010.704643,
+              "realized_pnl": 26981.071448,
+              "unrealized_pnl": -859.071448,
+              "total_pnl": 26122.0,
+              "turnover": 16130454.0,
+              "trade_count": 158
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1083955.0,
+              "position": -200,
+              "avg_cost": 5256.7993,
+              "realized_pnl": 32595.14,
+              "unrealized_pnl": -1740.14,
+              "total_pnl": 30855.0,
+              "turnover": 46452341.0,
+              "trade_count": 581
+            },
+            "VEV_4000": {
+              "cash": -30436.0,
+              "position": 26,
+              "avg_cost": 1251.131678,
+              "realized_pnl": 2093.423631,
+              "unrealized_pnl": 373.576369,
+              "total_pnl": 2467.0,
+              "turnover": 362454.0,
+              "trade_count": 141
+            }
+          }
+        },
+        {
+          "day": 2,
+          "total_pnl": 47510.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": 2037291.0,
+              "position": -200,
+              "avg_cost": 10009.555163,
+              "realized_pnl": 35379.967355,
+              "unrealized_pnl": -88.967355,
+              "total_pnl": 35291.0,
+              "turnover": 21383981.0,
+              "trade_count": 202
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": 1069117.0,
+              "position": -200,
+              "avg_cost": 5254.175533,
+              "realized_pnl": 18281.893385,
+              "unrealized_pnl": -8264.893385,
+              "total_pnl": 10017.0,
+              "turnover": 21150119.0,
+              "trade_count": 257
+            },
+            "VEV_4000": {
+              "cash": -6863.0,
+              "position": 7,
+              "avg_cost": 1259.5,
+              "realized_pnl": 1953.5,
+              "unrealized_pnl": 248.5,
+              "total_pnl": 2202.0,
+              "turnover": 299963.0,
+              "trade_count": 118
+            }
+          }
+        },
+        {
+          "day": 3,
+          "total_pnl": 68482.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": -1663912.0,
+              "position": 170,
+              "avg_cost": 9962.9776,
+              "realized_pnl": 29794.192,
+              "unrealized_pnl": 6463.808,
+              "total_pnl": 36258.0,
+              "turnover": 18440670.0,
+              "trade_count": 183
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": -1016431.0,
+              "position": 200,
+              "avg_cost": 5244.425,
+              "realized_pnl": 32454.0,
+              "unrealized_pnl": -2485.0,
+              "total_pnl": 29969.0,
+              "turnover": 30046931.0,
+              "trade_count": 370
+            },
+            "VEV_4000": {
+              "cash": 1023.0,
+              "position": 1,
+              "avg_cost": 1247.222769,
+              "realized_pnl": 2270.222769,
+              "unrealized_pnl": -15.222769,
+              "total_pnl": 2255.0,
+              "turnover": 318577.0,
+              "trade_count": 133
+            }
+          }
+        }
+      ],
+      "total_pnl": 175436.0
+    }
+  }
+}</pre>
+</body>
+</html>

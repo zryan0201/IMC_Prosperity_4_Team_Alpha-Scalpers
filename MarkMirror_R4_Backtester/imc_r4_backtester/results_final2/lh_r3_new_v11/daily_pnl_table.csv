@@ -1,0 +1,13 @@
+fill_model,day,total_pnl
+optimistic,1,59663.0
+optimistic,2,47704.0
+optimistic,3,68510.0
+conservative,1,59444.0
+conservative,2,47510.0
+conservative,3,68482.0
+midpoint,1,56951.0
+midpoint,2,45022.0
+midpoint,3,65605.0
+queue_risk,1,59444.0
+queue_risk,2,47510.0
+queue_risk,3,68482.0

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+results/
+.markmirror_tmp/
+
+analysis_*/
+blind_runs*/
+calib*/
+final_calibrated_blind_*/
+strategy_bakeoff/
+strategy_lab_*/
+test_results/

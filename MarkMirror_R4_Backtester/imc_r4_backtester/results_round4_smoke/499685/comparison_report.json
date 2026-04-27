@@ -1,0 +1,101 @@
+{
+  "trader": "/Users/huang/Downloads/499685/499685.py",
+  "round": 4,
+  "data_dir": "/Users/huang/Desktop/imc/ROUND_4 Data",
+  "days": [
+    1
+  ],
+  "profiles": [
+    {
+      "name": "simulator",
+      "description": "Short-horizon simulator-like profile intended to mimic the shorter pre-results web simulator runs.",
+      "max_timestamp": 99900
+    }
+  ],
+  "daily_table": [
+    {
+      "profile": "simulator",
+      "fill_model": "queue_risk",
+      "day": 1,
+      "total_pnl": 1640.0
+    }
+  ],
+  "model_totals": {
+    "simulator": {
+      "queue_risk": 1640.0
+    }
+  },
+  "old_backtester_comparison": {
+    "available": true,
+    "days": [
+      {
+        "day": 1,
+        "total_pnl": 37255.0
+      }
+    ],
+    "total_pnl": 37255.0,
+    "match_mode": "worse"
+  },
+  "official_comparison": null,
+  "path_replays": {
+    "simulator_actual": null,
+    "official_actual": null,
+    "calibration_simulator_actual": null,
+    "calibration_official_actual": null
+  },
+  "official_like_estimate": null,
+  "diagnosis": {
+    "observed_issues": [
+      "The legacy backtester can consume same-timestamp market trades after the trader has already seen them, creating lookahead risk for flow-driven logic.",
+      "The legacy risk layer can cancel an entire product book instead of clipping incrementally, which distorts both pathwise inventory and fill opportunity.",
+      "The legacy matching model substitutes market trades as direct passive liquidity at our quote price, which is optimistic under queue competition.",
+      "Strategies that infer round-specific state from traderData or timestamp resets are especially fragile unless the replay harness models those transitions explicitly."
+    ],
+    "default_recommendation": "Use the queue_risk model as the research baseline, keep optimistic as an upper bound, and treat official hidden-day comparisons as the primary calibration target."
+  },
+  "model_results": {
+    "simulator:queue_risk": {
+      "profile": "simulator",
+      "profile_description": "Short-horizon simulator-like profile intended to mimic the shorter pre-results web simulator runs.",
+      "days": [
+        {
+          "day": 1,
+          "total_pnl": 1640.0,
+          "product_pnl": {
+            "HYDROGEL_PACK": {
+              "cash": -507065.0,
+              "position": 51,
+              "avg_cost": 9953.972466,
+              "realized_pnl": 587.595745,
+              "unrealized_pnl": -559.595745,
+              "total_pnl": 28.0,
+              "turnover": 766941.0,
+              "trade_count": 19
+            },
+            "VELVETFRUIT_EXTRACT": {
+              "cash": -654639.0,
+              "position": 125,
+              "avg_cost": 5237.376,
+              "realized_pnl": 33.0,
+              "unrealized_pnl": 1265.5,
+              "total_pnl": 1298.5,
+              "turnover": 686169.0,
+              "trade_count": 25
+            },
+            "VEV_4000": {
+              "cash": 11541.0,
+              "position": -9,
+              "avg_cost": 1252.666667,
+              "realized_pnl": 267.0,
+              "unrealized_pnl": 46.5,
+              "total_pnl": 313.5,
+              "turnover": 41075.0,
+              "trade_count": 16
+            }
+          }
+        }
+      ],
+      "total_pnl": 1640.0
+    }
+  }
+}
