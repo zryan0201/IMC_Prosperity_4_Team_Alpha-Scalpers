@@ -1,0 +1,7 @@
+day;timestamp;product;bid_price_1;bid_volume_1;bid_price_2;bid_volume_2;bid_price_3;bid_volume_3;ask_price_1;ask_volume_1;ask_price_2;ask_volume_2;ask_price_3;ask_volume_3;mid_price;profit_and_loss
+0;0;EMERALDS;9998;12;;;;;10002;12;;;;;10000.0;0.0
+0;0;TOMATOES;5004;10;;;;;5008;10;;;;;5006.0;0.0
+0;100;EMERALDS;9997;10;;;;;10003;10;;;;;10000.0;0.0
+0;100;TOMATOES;5005;9;;;;;5009;9;;;;;5007.0;0.0
+0;200;EMERALDS;9999;8;;;;;10001;8;;;;;10000.0;0.0
+0;200;TOMATOES;5003;12;;;;;5007;12;;;;;5005.0;0.0

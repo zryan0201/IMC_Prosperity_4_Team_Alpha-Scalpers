@@ -1,7 +1,0 @@
-timestamp,product,side,price,quantity,liquidity,model,buyer,seller,markout_next_mid,spread_capture,rationale
-0,VELVETFRUIT_EXTRACT,SELL,5265,22,aggressive,midpoint,BOOK,SUBMISSION,-0.5,-2.5,crossed_displayed_bid
-300,VELVETFRUIT_EXTRACT,SELL,5264,15,aggressive,midpoint,BOOK,SUBMISSION,-0.5,-2.5,crossed_displayed_bid
-58700,VELVETFRUIT_EXTRACT,BUY,5248,16,aggressive,midpoint,SUBMISSION,BOOK,-4.5,-2.5,crossed_displayed_ask
-58800,VELVETFRUIT_EXTRACT,BUY,5246,22,aggressive,midpoint,SUBMISSION,BOOK,-3.5,-2.5,crossed_displayed_ask
-67600,VELVETFRUIT_EXTRACT,SELL,5257,16,aggressive,midpoint,BOOK,SUBMISSION,-2.5,-2.5,crossed_displayed_bid
-90100,VELVETFRUIT_EXTRACT,SELL,5268,3,aggressive,midpoint,BOOK,SUBMISSION,-0.5,-1.5,crossed_displayed_bid

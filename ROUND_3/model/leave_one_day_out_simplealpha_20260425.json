@@ -1,0 +1,999 @@
+{
+  "splits": [
+    {
+      "split_label": "train12_test0",
+      "train_days": [
+        1,
+        2
+      ],
+      "test_day": 0,
+      "fit_params_path": "ROUND_3/model/reverse_split/train12_test0/fit_params.json",
+      "summary_path": "ROUND_3/model/reverse_split/train12_test0/summary.md",
+      "results": [
+        {
+          "strategy": "current_g1",
+          "display_name": "Current G1",
+          "total": 35898.0,
+          "hydro": 17910.0,
+          "ve": 14910.0,
+          "v4000": 3078.0,
+          "result": {
+            "day": 0,
+            "total": 35898.0,
+            "products": {
+              "HYDROGEL_PACK": 17910.0,
+              "VELVETFRUIT_EXTRACT": 14910.0,
+              "VEV_4000": 3078.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/trader_veopt_hydro_model_g1_fill_ve_hydro_long4000.py",
+          "description": "Original G1 without split-specific refit.",
+          "rank": 1,
+          "diff_vs_full_walkforward": 346.0,
+          "diff_vs_no_option_state_edge": 192.0,
+          "diff_vs_g1": 0.0,
+          "train_days": [
+            1,
+            2
+          ],
+          "test_day": 0,
+          "split_label": "train12_test0"
+        },
+        {
+          "strategy": "no_option_state_edge",
+          "display_name": "No option-state-edge",
+          "total": 35706.0,
+          "hydro": 17838.0,
+          "ve": 14996.0,
+          "v4000": 2872.0,
+          "result": {
+            "day": 0,
+            "total": 35706.0,
+            "products": {
+              "HYDROGEL_PACK": 17838.0,
+              "VELVETFRUIT_EXTRACT": 14996.0,
+              "VEV_4000": 2872.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train12_test0/trader_no_option_state_edge_train12_test0.py",
+          "description": "Split-specific full walk-forward with option-state-edge removed.",
+          "rank": 2,
+          "diff_vs_full_walkforward": 154.0,
+          "diff_vs_no_option_state_edge": 0.0,
+          "diff_vs_g1": -192.0,
+          "train_days": [
+            1,
+            2
+          ],
+          "test_day": 0,
+          "split_label": "train12_test0"
+        },
+        {
+          "strategy": "simplealpha_micro_only",
+          "display_name": "simplealpha_micro_only",
+          "total": 35558.0,
+          "hydro": 17838.0,
+          "ve": 15038.0,
+          "v4000": 2682.0,
+          "result": {
+            "day": 0,
+            "total": 35558.0,
+            "products": {
+              "HYDROGEL_PACK": 17838.0,
+              "VELVETFRUIT_EXTRACT": 15038.0,
+              "VEV_4000": 2682.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train12_test0/simplealpha_micro_only.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and use micro_dev as the only VE state factor.",
+          "weights_scale_factor": 0.5759464320622114,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": -0.15410074755618197,
+            "anchor_dev": 0.0,
+            "imbalance_l3": 0.0,
+            "continuation_flag": 0.0,
+            "ret_1": 0.0,
+            "ret_5": 0.0,
+            "trade_imbalance_5": 0.0
+          },
+          "ve_state_thresh_up": 0.0,
+          "ve_state_thresh_down": 0.0,
+          "train_state_counts": {
+            "strong_up": 14133,
+            "mixed": 0,
+            "strong_down": 5857
+          },
+          "rank": 3,
+          "diff_vs_full_walkforward": 6.0,
+          "diff_vs_no_option_state_edge": -148.0,
+          "diff_vs_g1": -340.0,
+          "train_days": [
+            1,
+            2
+          ],
+          "test_day": 0,
+          "split_label": "train12_test0"
+        },
+        {
+          "strategy": "full_walkforward",
+          "display_name": "Full walk-forward",
+          "total": 35552.0,
+          "hydro": 17838.0,
+          "ve": 14606.0,
+          "v4000": 3108.0,
+          "result": {
+            "day": 0,
+            "total": 35552.0,
+            "products": {
+              "HYDROGEL_PACK": 17838.0,
+              "VELVETFRUIT_EXTRACT": 14606.0,
+              "VEV_4000": 3108.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train12_test0/trader_walkforward_train12_test0.py",
+          "description": "Split-specific full walk-forward refit.",
+          "rank": 4,
+          "diff_vs_full_walkforward": 0.0,
+          "diff_vs_no_option_state_edge": -154.0,
+          "diff_vs_g1": -346.0,
+          "train_days": [
+            1,
+            2
+          ],
+          "test_day": 0,
+          "split_label": "train12_test0"
+        },
+        {
+          "strategy": "simplealpha_optionfair_only",
+          "display_name": "simplealpha_optionfair_only",
+          "total": 35411.0,
+          "hydro": 17838.0,
+          "ve": 14563.0,
+          "v4000": 3010.0,
+          "result": {
+            "day": 0,
+            "total": 35411.0,
+            "products": {
+              "HYDROGEL_PACK": 17838.0,
+              "VELVETFRUIT_EXTRACT": 14563.0,
+              "VEV_4000": 3010.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train12_test0/simplealpha_optionfair_only.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and switch off VE state scoring entirely.",
+          "weights_scale_factor": 1.0,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": 0.0,
+            "anchor_dev": 0.0,
+            "imbalance_l3": 0.0,
+            "continuation_flag": 0.0,
+            "ret_1": 0.0,
+            "ret_5": 0.0,
+            "trade_imbalance_5": 0.0
+          },
+          "ve_state_thresh_up": 1.0,
+          "ve_state_thresh_down": -1.0,
+          "train_state_counts": {
+            "strong_up": 0,
+            "mixed": 19990,
+            "strong_down": 0
+          },
+          "rank": 5,
+          "diff_vs_full_walkforward": -141.0,
+          "diff_vs_no_option_state_edge": -295.0,
+          "diff_vs_g1": -487.0,
+          "train_days": [
+            1,
+            2
+          ],
+          "test_day": 0,
+          "split_label": "train12_test0"
+        },
+        {
+          "strategy": "simplealpha_pruned_state",
+          "display_name": "simplealpha_pruned_state",
+          "total": 35281.0,
+          "hydro": 17838.0,
+          "ve": 14970.0,
+          "v4000": 2473.0,
+          "result": {
+            "day": 0,
+            "total": 35281.0,
+            "products": {
+              "HYDROGEL_PACK": 17838.0,
+              "VELVETFRUIT_EXTRACT": 14970.0,
+              "VEV_4000": 2473.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train12_test0/simplealpha_pruned_state.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and prune VE state by removing imbalance_l1 and anchor_dev.",
+          "weights_scale_factor": 0.5906538452939819,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": -0.15803587632417945,
+            "anchor_dev": 0.0,
+            "imbalance_l3": -0.025877166243365095,
+            "continuation_flag": 0.0007801619024012925,
+            "ret_1": -0.005716138190550946,
+            "ret_5": -0.005716138190551843,
+            "trade_imbalance_5": 0.0048662810840656885
+          },
+          "ve_state_thresh_up": 0.015792081774542145,
+          "ve_state_thresh_down": -0.013219123541008937,
+          "train_state_counts": {
+            "strong_up": 6597,
+            "mixed": 6796,
+            "strong_down": 6597
+          },
+          "rank": 6,
+          "diff_vs_full_walkforward": -271.0,
+          "diff_vs_no_option_state_edge": -425.0,
+          "diff_vs_g1": -617.0,
+          "train_days": [
+            1,
+            2
+          ],
+          "test_day": 0,
+          "split_label": "train12_test0"
+        }
+      ]
+    },
+    {
+      "split_label": "train02_test1",
+      "train_days": [
+        0,
+        2
+      ],
+      "test_day": 1,
+      "fit_params_path": "ROUND_3/model/reverse_split/train02_test1/fit_params.json",
+      "summary_path": "ROUND_3/model/reverse_split/train02_test1/summary.md",
+      "results": [
+        {
+          "strategy": "full_walkforward",
+          "display_name": "Full walk-forward",
+          "total": 44078.0,
+          "hydro": 25923.0,
+          "ve": 14714.0,
+          "v4000": 3442.0,
+          "result": {
+            "day": 1,
+            "total": 44078.0,
+            "products": {
+              "HYDROGEL_PACK": 25923.0,
+              "VELVETFRUIT_EXTRACT": 14714.0,
+              "VEV_4000": 3442.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train02_test1/trader_walkforward_train02_test1.py",
+          "description": "Split-specific full walk-forward refit.",
+          "rank": 1,
+          "diff_vs_full_walkforward": 0.0,
+          "diff_vs_no_option_state_edge": 16.0,
+          "diff_vs_g1": 388.0,
+          "train_days": [
+            0,
+            2
+          ],
+          "test_day": 1,
+          "split_label": "train02_test1"
+        },
+        {
+          "strategy": "no_option_state_edge",
+          "display_name": "No option-state-edge",
+          "total": 44062.0,
+          "hydro": 25923.0,
+          "ve": 14829.0,
+          "v4000": 3310.0,
+          "result": {
+            "day": 1,
+            "total": 44062.0,
+            "products": {
+              "HYDROGEL_PACK": 25923.0,
+              "VELVETFRUIT_EXTRACT": 14829.0,
+              "VEV_4000": 3310.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train02_test1/trader_no_option_state_edge_train02_test1.py",
+          "description": "Split-specific full walk-forward with option-state-edge removed.",
+          "rank": 2,
+          "diff_vs_full_walkforward": -16.0,
+          "diff_vs_no_option_state_edge": 0.0,
+          "diff_vs_g1": 372.0,
+          "train_days": [
+            0,
+            2
+          ],
+          "test_day": 1,
+          "split_label": "train02_test1"
+        },
+        {
+          "strategy": "simplealpha_micro_only",
+          "display_name": "simplealpha_micro_only",
+          "total": 43992.0,
+          "hydro": 25923.0,
+          "ve": 14586.0,
+          "v4000": 3482.0,
+          "result": {
+            "day": 1,
+            "total": 43992.0,
+            "products": {
+              "HYDROGEL_PACK": 25923.0,
+              "VELVETFRUIT_EXTRACT": 14586.0,
+              "VEV_4000": 3482.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train02_test1/simplealpha_micro_only.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and use micro_dev as the only VE state factor.",
+          "weights_scale_factor": 0.6944104348243735,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": -0.1410055450444135,
+            "anchor_dev": 0.0,
+            "imbalance_l3": 0.0,
+            "continuation_flag": 0.0,
+            "ret_1": 0.0,
+            "ret_5": 0.0,
+            "trade_imbalance_5": 0.0
+          },
+          "ve_state_thresh_up": 0.0,
+          "ve_state_thresh_down": 0.0,
+          "train_state_counts": {
+            "strong_up": 14111,
+            "mixed": 0,
+            "strong_down": 5879
+          },
+          "rank": 3,
+          "diff_vs_full_walkforward": -86.0,
+          "diff_vs_no_option_state_edge": -70.0,
+          "diff_vs_g1": 302.0,
+          "train_days": [
+            0,
+            2
+          ],
+          "test_day": 1,
+          "split_label": "train02_test1"
+        },
+        {
+          "strategy": "simplealpha_pruned_state",
+          "display_name": "simplealpha_pruned_state",
+          "total": 43966.0,
+          "hydro": 25923.0,
+          "ve": 14525.0,
+          "v4000": 3518.0,
+          "result": {
+            "day": 1,
+            "total": 43966.0,
+            "products": {
+              "HYDROGEL_PACK": 25923.0,
+              "VELVETFRUIT_EXTRACT": 14525.0,
+              "VEV_4000": 3518.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train02_test1/simplealpha_pruned_state.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and prune VE state by removing imbalance_l1 and anchor_dev.",
+          "weights_scale_factor": 0.7103906996791943,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": -0.1442504645369871,
+            "anchor_dev": 0.0,
+            "imbalance_l3": -0.031840469696684914,
+            "continuation_flag": 0.0052823092298986355,
+            "ret_1": -0.004286306372547096,
+            "ret_5": -0.004286306372547734,
+            "trade_imbalance_5": 0.005207124612822762
+          },
+          "ve_state_thresh_up": 0.012794666884085513,
+          "ve_state_thresh_down": -0.009962917742316939,
+          "train_state_counts": {
+            "strong_up": 6597,
+            "mixed": 6796,
+            "strong_down": 6597
+          },
+          "rank": 4,
+          "diff_vs_full_walkforward": -112.0,
+          "diff_vs_no_option_state_edge": -96.0,
+          "diff_vs_g1": 276.0,
+          "train_days": [
+            0,
+            2
+          ],
+          "test_day": 1,
+          "split_label": "train02_test1"
+        },
+        {
+          "strategy": "current_g1",
+          "display_name": "Current G1",
+          "total": 43690.0,
+          "hydro": 26260.0,
+          "ve": 14727.0,
+          "v4000": 2702.0,
+          "result": {
+            "day": 1,
+            "total": 43690.0,
+            "products": {
+              "HYDROGEL_PACK": 26260.0,
+              "VELVETFRUIT_EXTRACT": 14727.0,
+              "VEV_4000": 2702.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/trader_veopt_hydro_model_g1_fill_ve_hydro_long4000.py",
+          "description": "Original G1 without split-specific refit.",
+          "rank": 5,
+          "diff_vs_full_walkforward": -388.0,
+          "diff_vs_no_option_state_edge": -372.0,
+          "diff_vs_g1": 0.0,
+          "train_days": [
+            0,
+            2
+          ],
+          "test_day": 1,
+          "split_label": "train02_test1"
+        },
+        {
+          "strategy": "simplealpha_optionfair_only",
+          "display_name": "simplealpha_optionfair_only",
+          "total": 43674.0,
+          "hydro": 25923.0,
+          "ve": 14322.0,
+          "v4000": 3429.0,
+          "result": {
+            "day": 1,
+            "total": 43674.0,
+            "products": {
+              "HYDROGEL_PACK": 25923.0,
+              "VELVETFRUIT_EXTRACT": 14322.0,
+              "VEV_4000": 3429.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train02_test1/simplealpha_optionfair_only.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and switch off VE state scoring entirely.",
+          "weights_scale_factor": 1.0,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": 0.0,
+            "anchor_dev": 0.0,
+            "imbalance_l3": 0.0,
+            "continuation_flag": 0.0,
+            "ret_1": 0.0,
+            "ret_5": 0.0,
+            "trade_imbalance_5": 0.0
+          },
+          "ve_state_thresh_up": 1.0,
+          "ve_state_thresh_down": -1.0,
+          "train_state_counts": {
+            "strong_up": 0,
+            "mixed": 19990,
+            "strong_down": 0
+          },
+          "rank": 6,
+          "diff_vs_full_walkforward": -404.0,
+          "diff_vs_no_option_state_edge": -388.0,
+          "diff_vs_g1": -16.0,
+          "train_days": [
+            0,
+            2
+          ],
+          "test_day": 1,
+          "split_label": "train02_test1"
+        }
+      ]
+    },
+    {
+      "split_label": "train01_test2",
+      "train_days": [
+        0,
+        1
+      ],
+      "test_day": 2,
+      "fit_params_path": "ROUND_3/model/reverse_split/train01_test2/fit_params.json",
+      "summary_path": "ROUND_3/model/reverse_split/train01_test2/summary.md",
+      "results": [
+        {
+          "strategy": "simplealpha_pruned_state",
+          "display_name": "simplealpha_pruned_state",
+          "total": 27989.0,
+          "hydro": 16746.0,
+          "ve": 8829.0,
+          "v4000": 2414.0,
+          "result": {
+            "day": 2,
+            "total": 27989.0,
+            "products": {
+              "HYDROGEL_PACK": 16746.0,
+              "VELVETFRUIT_EXTRACT": 8829.0,
+              "VEV_4000": 2414.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train01_test2/simplealpha_pruned_state.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and prune VE state by removing imbalance_l1 and anchor_dev.",
+          "weights_scale_factor": 0.48613864400234386,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": -0.15238975738775212,
+            "anchor_dev": 0.0,
+            "imbalance_l3": -0.015035743442198334,
+            "continuation_flag": 0.0018894524087764027,
+            "ret_1": -0.0025701136063863393,
+            "ret_5": -0.0025701136063865466,
+            "trade_imbalance_5": -0.002239340515129387
+          },
+          "ve_state_thresh_up": 0.0072009585921625225,
+          "ve_state_thresh_down": -0.006721629755959945,
+          "train_state_counts": {
+            "strong_up": 6597,
+            "mixed": 6796,
+            "strong_down": 6597
+          },
+          "rank": 1,
+          "diff_vs_full_walkforward": 650.0,
+          "diff_vs_no_option_state_edge": 419.0,
+          "diff_vs_g1": 921.0,
+          "train_days": [
+            0,
+            1
+          ],
+          "test_day": 2,
+          "split_label": "train01_test2"
+        },
+        {
+          "strategy": "simplealpha_micro_only",
+          "display_name": "simplealpha_micro_only",
+          "total": 27969.0,
+          "hydro": 16746.0,
+          "ve": 8731.0,
+          "v4000": 2492.0,
+          "result": {
+            "day": 2,
+            "total": 27969.0,
+            "products": {
+              "HYDROGEL_PACK": 16746.0,
+              "VELVETFRUIT_EXTRACT": 8731.0,
+              "VEV_4000": 2492.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train01_test2/simplealpha_micro_only.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and use micro_dev as the only VE state factor.",
+          "weights_scale_factor": 0.4775183957523594,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": -0.14968757035603983,
+            "anchor_dev": 0.0,
+            "imbalance_l3": 0.0,
+            "continuation_flag": 0.0,
+            "ret_1": 0.0,
+            "ret_5": 0.0,
+            "trade_imbalance_5": 0.0
+          },
+          "ve_state_thresh_up": 0.0,
+          "ve_state_thresh_down": 0.0,
+          "train_state_counts": {
+            "strong_up": 14084,
+            "mixed": 0,
+            "strong_down": 5906
+          },
+          "rank": 2,
+          "diff_vs_full_walkforward": 630.0,
+          "diff_vs_no_option_state_edge": 399.0,
+          "diff_vs_g1": 901.0,
+          "train_days": [
+            0,
+            1
+          ],
+          "test_day": 2,
+          "split_label": "train01_test2"
+        },
+        {
+          "strategy": "simplealpha_optionfair_only",
+          "display_name": "simplealpha_optionfair_only",
+          "total": 27824.0,
+          "hydro": 16746.0,
+          "ve": 8591.0,
+          "v4000": 2487.0,
+          "result": {
+            "day": 2,
+            "total": 27824.0,
+            "products": {
+              "HYDROGEL_PACK": 16746.0,
+              "VELVETFRUIT_EXTRACT": 8591.0,
+              "VEV_4000": 2487.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train01_test2/simplealpha_optionfair_only.py",
+          "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and switch off VE state scoring entirely.",
+          "weights_scale_factor": 1.0,
+          "ve_state_weights": {
+            "imbalance_l1": 0.0,
+            "micro_dev": 0.0,
+            "anchor_dev": 0.0,
+            "imbalance_l3": 0.0,
+            "continuation_flag": 0.0,
+            "ret_1": 0.0,
+            "ret_5": 0.0,
+            "trade_imbalance_5": 0.0
+          },
+          "ve_state_thresh_up": 1.0,
+          "ve_state_thresh_down": -1.0,
+          "train_state_counts": {
+            "strong_up": 0,
+            "mixed": 19990,
+            "strong_down": 0
+          },
+          "rank": 3,
+          "diff_vs_full_walkforward": 485.0,
+          "diff_vs_no_option_state_edge": 254.0,
+          "diff_vs_g1": 756.0,
+          "train_days": [
+            0,
+            1
+          ],
+          "test_day": 2,
+          "split_label": "train01_test2"
+        },
+        {
+          "strategy": "no_option_state_edge",
+          "display_name": "No option-state-edge",
+          "total": 27570.0,
+          "hydro": 16746.0,
+          "ve": 8638.0,
+          "v4000": 2186.0,
+          "result": {
+            "day": 2,
+            "total": 27570.0,
+            "products": {
+              "HYDROGEL_PACK": 16746.0,
+              "VELVETFRUIT_EXTRACT": 8638.0,
+              "VEV_4000": 2186.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train01_test2/trader_no_option_state_edge_train01_test2.py",
+          "description": "Split-specific full walk-forward with option-state-edge removed.",
+          "rank": 4,
+          "diff_vs_full_walkforward": 231.0,
+          "diff_vs_no_option_state_edge": 0.0,
+          "diff_vs_g1": 502.0,
+          "train_days": [
+            0,
+            1
+          ],
+          "test_day": 2,
+          "split_label": "train01_test2"
+        },
+        {
+          "strategy": "full_walkforward",
+          "display_name": "Full walk-forward",
+          "total": 27339.0,
+          "hydro": 16746.0,
+          "ve": 8414.0,
+          "v4000": 2179.0,
+          "result": {
+            "day": 2,
+            "total": 27339.0,
+            "products": {
+              "HYDROGEL_PACK": 16746.0,
+              "VELVETFRUIT_EXTRACT": 8414.0,
+              "VEV_4000": 2179.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/model/reverse_split/train01_test2/trader_walkforward_train01_test2.py",
+          "description": "Split-specific full walk-forward refit.",
+          "rank": 5,
+          "diff_vs_full_walkforward": 0.0,
+          "diff_vs_no_option_state_edge": -231.0,
+          "diff_vs_g1": 271.0,
+          "train_days": [
+            0,
+            1
+          ],
+          "test_day": 2,
+          "split_label": "train01_test2"
+        },
+        {
+          "strategy": "current_g1",
+          "display_name": "Current G1",
+          "total": 27068.0,
+          "hydro": 16746.0,
+          "ve": 8674.0,
+          "v4000": 1648.0,
+          "result": {
+            "day": 2,
+            "total": 27068.0,
+            "products": {
+              "HYDROGEL_PACK": 16746.0,
+              "VELVETFRUIT_EXTRACT": 8674.0,
+              "VEV_4000": 1648.0,
+              "VEV_4500": 0.0,
+              "VEV_5000": 0.0,
+              "VEV_5100": 0.0,
+              "VEV_5200": 0.0,
+              "VEV_5300": 0.0,
+              "VEV_5400": 0.0,
+              "VEV_5500": 0.0,
+              "VEV_6000": 0.0,
+              "VEV_6500": 0.0
+            }
+          },
+          "trader_path": "ROUND_3/trader_veopt_hydro_model_g1_fill_ve_hydro_long4000.py",
+          "description": "Original G1 without split-specific refit.",
+          "rank": 6,
+          "diff_vs_full_walkforward": -271.0,
+          "diff_vs_no_option_state_edge": -502.0,
+          "diff_vs_g1": 0.0,
+          "train_days": [
+            0,
+            1
+          ],
+          "test_day": 2,
+          "split_label": "train01_test2"
+        }
+      ]
+    }
+  ],
+  "aggregate_reverse_only": {
+    "current_g1": {
+      "display_name": "Current G1",
+      "count": 2,
+      "sum_total": 79588.0,
+      "mean_total": 39794.0,
+      "min_total": 35898.0,
+      "max_total": 43690.0,
+      "wins": 1
+    },
+    "full_walkforward": {
+      "display_name": "Full walk-forward",
+      "count": 2,
+      "sum_total": 79630.0,
+      "mean_total": 39815.0,
+      "min_total": 35552.0,
+      "max_total": 44078.0,
+      "wins": 1
+    },
+    "no_option_state_edge": {
+      "display_name": "No option-state-edge",
+      "count": 2,
+      "sum_total": 79768.0,
+      "mean_total": 39884.0,
+      "min_total": 35706.0,
+      "max_total": 44062.0,
+      "wins": 0
+    },
+    "simplealpha_pruned_state": {
+      "display_name": "simplealpha_pruned_state",
+      "count": 2,
+      "sum_total": 79247.0,
+      "mean_total": 39623.5,
+      "min_total": 35281.0,
+      "max_total": 43966.0,
+      "wins": 0
+    },
+    "simplealpha_micro_only": {
+      "display_name": "simplealpha_micro_only",
+      "count": 2,
+      "sum_total": 79550.0,
+      "mean_total": 39775.0,
+      "min_total": 35558.0,
+      "max_total": 43992.0,
+      "wins": 0
+    },
+    "simplealpha_optionfair_only": {
+      "display_name": "simplealpha_optionfair_only",
+      "count": 2,
+      "sum_total": 79085.0,
+      "mean_total": 39542.5,
+      "min_total": 35411.0,
+      "max_total": 43674.0,
+      "wins": 0
+    }
+  },
+  "aggregate_all_three_splits": {
+    "current_g1": {
+      "display_name": "Current G1",
+      "count": 3,
+      "sum_total": 106656.0,
+      "mean_total": 35552.0,
+      "min_total": 27068.0,
+      "max_total": 43690.0,
+      "wins": 1
+    },
+    "full_walkforward": {
+      "display_name": "Full walk-forward",
+      "count": 3,
+      "sum_total": 106969.0,
+      "mean_total": 35656.333333333336,
+      "min_total": 27339.0,
+      "max_total": 44078.0,
+      "wins": 1
+    },
+    "no_option_state_edge": {
+      "display_name": "No option-state-edge",
+      "count": 3,
+      "sum_total": 107338.0,
+      "mean_total": 35779.333333333336,
+      "min_total": 27570.0,
+      "max_total": 44062.0,
+      "wins": 0
+    },
+    "simplealpha_pruned_state": {
+      "display_name": "simplealpha_pruned_state",
+      "count": 3,
+      "sum_total": 107236.0,
+      "mean_total": 35745.333333333336,
+      "min_total": 27989.0,
+      "max_total": 43966.0,
+      "wins": 1
+    },
+    "simplealpha_micro_only": {
+      "display_name": "simplealpha_micro_only",
+      "count": 3,
+      "sum_total": 107519.0,
+      "mean_total": 35839.666666666664,
+      "min_total": 27969.0,
+      "max_total": 43992.0,
+      "wins": 0
+    },
+    "simplealpha_optionfair_only": {
+      "display_name": "simplealpha_optionfair_only",
+      "count": 3,
+      "sum_total": 106909.0,
+      "mean_total": 35636.333333333336,
+      "min_total": 27824.0,
+      "max_total": 43674.0,
+      "wins": 0
+    }
+  },
+  "methodology_note": "The simplealpha variants were motivated by day-2 ablation work. Reverse splits on test day 0 and test day 1 are cleaner robustness checks; the combined three-split aggregate includes the already-inspected day 2."
+}

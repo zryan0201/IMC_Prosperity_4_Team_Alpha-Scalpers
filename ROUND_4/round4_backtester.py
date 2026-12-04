@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import re
 import statistics
 import subprocess
@@ -12,8 +13,6 @@ import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
-from functools import reduce
-from importlib import reload
 from pathlib import Path
 from typing import Any
 
@@ -21,43 +20,18 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
-BACKTESTER_ROOT = ROOT.parent / "backtester"
-BACKTESTER_PYTHON = BACKTESTER_ROOT / ".venv" / "bin" / "python"
+BACKTESTER_ROOT = ROOT.parent / "imc-prosperity-backtester"
+BACKTESTER_PYTHON = Path(os.environ.get("IMC_BACKTESTER_PYTHON", sys.executable))
+CONFIG_PATH = BACKTESTER_ROOT / "configs" / "prosperity4.round3.json"
 FULL_DATA_ROOT = ROOT / "Data"
 RESULTS_DIR = ROOT / "results"
-MONTE_CARLO_SCRIPT = ROOT / "round4_monte_carlo.py"
+DASHBOARD_SCRIPT = BACKTESTER_ROOT / "scripts" / "build_backtest_dashboard.py"
 
 ROUND_NUM = 4
 DAY_SPECS = [("4-1", 1), ("4-2", 2), ("4-3", 3)]
 LOCAL_ACTIVITIES_START = "Activities log:\n"
 LOCAL_TRADE_HISTORY_START = "\n\n\n\n\nTrade History:\n"
 OFFICIAL_MAX_TIMESTAMP = 99_900
-
-if str(BACKTESTER_ROOT) not in sys.path:
-    sys.path.insert(0, str(BACKTESTER_ROOT))
-
-from prosperity3bt.__main__ import merge_results, parse_algorithm, write_output
-import prosperity3bt.data as prosperity3bt_data
-from prosperity3bt.file_reader import FileSystemReader
-from prosperity3bt.models import BacktestResult, TradeMatchingMode
-from prosperity3bt.open import open_visualizer
-from prosperity3bt.runner import run_backtest
-
-ROUND4_LIMITS = {
-    "HYDROGEL_PACK": 200,
-    "VELVETFRUIT_EXTRACT": 200,
-    "VEV_4000": 300,
-    "VEV_4500": 300,
-    "VEV_5000": 300,
-    "VEV_5100": 300,
-    "VEV_5200": 300,
-    "VEV_5300": 300,
-    "VEV_5400": 300,
-    "VEV_5500": 300,
-    "VEV_6000": 300,
-    "VEV_6500": 300,
-}
-prosperity3bt_data.LIMITS.update(ROUND4_LIMITS)
 
 
 @dataclass
@@ -115,7 +89,7 @@ def build_env() -> dict[str, str]:
     env = dict(**subprocess.os.environ)
     repo_path = str(BACKTESTER_ROOT.resolve())
     current = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = repo_path if not current else f"{repo_path}:{current}"
+    env["PYTHONPATH"] = repo_path if not current else f"{repo_path}{os.pathsep}{current}"
     return env
 
 
@@ -123,15 +97,18 @@ def ensure_paths() -> None:
     if not BACKTESTER_ROOT.is_dir():
         raise SystemExit(f"Backtester repo not found: {BACKTESTER_ROOT}")
     if not BACKTESTER_PYTHON.is_file():
-        raise SystemExit(f"Backtester venv python not found: {BACKTESTER_PYTHON}")
+        raise SystemExit(f"Backtester Python interpreter not found: {BACKTESTER_PYTHON}")
+    if not CONFIG_PATH.is_file():
+        raise SystemExit(f"Prosperity config not found: {CONFIG_PATH}")
     if not FULL_DATA_ROOT.is_dir():
         raise SystemExit(f"Round 4 data dir not found: {FULL_DATA_ROOT}")
-    if not MONTE_CARLO_SCRIPT.is_file():
-        raise SystemExit(f"Round 4 Monte Carlo script not found: {MONTE_CARLO_SCRIPT}")
+    if not DASHBOARD_SCRIPT.is_file():
+        raise SystemExit(f"Dashboard builder not found: {DASHBOARD_SCRIPT}")
 
 
 def default_strategies() -> list[Path]:
     candidates = [
+        ROOT / "round4_final.py",
         ROOT / "round4_v2.py",
         ROOT / "round4_v1.py",
         ROOT / "trader.py",
@@ -147,7 +124,7 @@ def resolve_strategy(path_str: str | None) -> Path:
         raise SystemExit("No default Round 4 trader found. Pass a trader path explicitly.")
     path = Path(path_str).expanduser()
     if not path.is_absolute():
-        path = (ROOT / path).resolve()
+        path = path.resolve() if path.is_file() else (ROOT / path).resolve()
     if not path.is_file():
         raise SystemExit(f"Trader file not found: {path}")
     return path
@@ -347,88 +324,18 @@ def infer_day_token(official_summary: dict[str, Any], explicit_day: str | None) 
 
 
 def build_dashboard(log_path: Path, output_path: Path, title: str) -> None:
-    try:
-        summary = load_official_log_summary(log_path)
-    except Exception:
-        summary = load_local_log_summary(log_path)
-
-    html = f"""<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
-  <style>
-    body {{ font-family: ui-sans-serif, system-ui, sans-serif; margin: 0; background: #f4efe7; color: #1f1a16; }}
-    .wrap {{ max-width: 1100px; margin: 0 auto; padding: 28px; }}
-    .cards {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }}
-    .card, .panel {{ background: #fffaf3; border: 1px solid #dccfbb; border-radius: 16px; box-shadow: 0 10px 28px rgba(56, 40, 24, 0.08); }}
-    .card {{ padding: 14px 16px; }}
-    .label {{ font-size: 11px; color: #6b6257; text-transform: uppercase; letter-spacing: .08em; }}
-    .value {{ font-size: 24px; font-weight: 700; margin-top: 4px; }}
-    .panel {{ padding: 16px; }}
-    .sub {{ color: #6b6257; margin-bottom: 18px; }}
-    .chart {{ width: 100%; height: 300px; background: rgba(140, 94, 60, 0.04); border-radius: 12px; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
-    th, td {{ padding: 8px; border-bottom: 1px solid #e2d7c7; text-align: left; }}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>{title}</h1>
-    <div class="sub">{summary["source"]} log summary for {Path(summary["path"]).name}</div>
-    <div class="cards">
-      <div class="card"><div class="label">Final Total</div><div class="value">{summary["finalTotal"]:,.0f}</div></div>
-      <div class="card"><div class="label">Max Drawdown</div><div class="value">{summary["maxDrawdownAbs"]:,.0f}</div></div>
-      <div class="card"><div class="label">Trades</div><div class="value">{summary["tradeCount"]}</div></div>
-      <div class="card"><div class="label">Timestamps</div><div class="value">{summary["nTimestamps"]}</div></div>
-    </div>
-    <div class="panel">
-      <h2>Total Curve</h2>
-      <svg class="chart" id="curve"></svg>
-    </div>
-    <div class="panel" style="margin-top:16px">
-      <h2>Final PnL By Product</h2>
-      <table>
-        <thead><tr><th>Product</th><th>Final PnL</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </div>
-  <script>
-    const DATA = {json.dumps(summary)};
-    const rows = document.getElementById('rows');
-    Object.entries(DATA.finalByProduct).forEach(([product, pnl]) => {{
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${{product}}</td><td>${{Number(pnl).toLocaleString()}}</td>`;
-      rows.appendChild(tr);
-    }});
-
-    const svg = document.getElementById('curve');
-    const width = svg.clientWidth || 960;
-    const height = svg.clientHeight || 300;
-    const pad = {{ l: 48, r: 18, t: 20, b: 34 }};
-    svg.setAttribute('viewBox', `0 0 ${{width}} ${{height}}`);
-    const points = DATA.totalCurve || [];
-    if (points.length) {{
-      const minX = points[0].timestamp;
-      const maxX = points[points.length - 1].timestamp;
-      const ys = points.map((p) => p.value);
-      const minY = Math.min(...ys);
-      const maxY = Math.max(...ys);
-      const innerW = width - pad.l - pad.r;
-      const innerH = height - pad.t - pad.b;
-      const x = (t) => pad.l + ((t - minX) / Math.max(1, maxX - minX)) * innerW;
-      const y = (v) => pad.t + innerH - ((v - minY) / Math.max(1, maxY - minY)) * innerH;
-      const d = points.map((p, i) => `${{i === 0 ? 'M' : 'L'}}${{x(p.timestamp)}},${{y(p.value)}}`).join(' ');
-      svg.innerHTML = `<path d="${{d}}" fill="none" stroke="#2f6f62" stroke-width="3" />`;
-    }}
-  </script>
-</body>
-</html>
-"""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(html, encoding="utf-8")
+    run_command(
+        [
+            str(BACKTESTER_PYTHON),
+            str(DASHBOARD_SCRIPT),
+            str(log_path),
+            "--output",
+            str(output_path),
+            "--title",
+            title,
+        ],
+        cwd=ROOT,
+    )
 
 
 def compare_total_curves(local_summary: dict[str, Any], official_summary: dict[str, Any]) -> dict[str, Any]:
@@ -722,46 +629,46 @@ def parse_exact_stdout(stdout: str) -> ExactDayResult:
     return ExactDayResult(day=int(day_match.group(1)), total=total, products=products, stdout=stdout)
 
 
-def parse_day_token(day_token: str) -> int:
-    if "-" in day_token:
-        round_num_str, day_num_str = day_token.split("-", 1)
-        if int(round_num_str) != ROUND_NUM:
-            raise SystemExit(f"Expected round token {ROUND_NUM}-<day>, got {day_token}")
-        return int(day_num_str)
-    if int(day_token) != ROUND_NUM:
-        raise SystemExit(f"Expected round token {ROUND_NUM} or {ROUND_NUM}-<day>, got {day_token}")
-    raise SystemExit("Whole-round tokens are only supported in merge mode.")
-
-
-def final_product_pnls(result: BacktestResult) -> dict[str, float]:
-    final_timestamp = result.activity_logs[-1].timestamp
-    return {
-        str(row.columns[2]): float(row.columns[-1])
-        for row in result.activity_logs
-        if int(row.columns[1]) == final_timestamp
-    }
-
-
-def run_exact_backtest(strategy: Path, day_num: int, *, data_root: Path, match_trades: str) -> BacktestResult:
-    trader_module = parse_algorithm(strategy.resolve())
-    reloaded_module = reload(trader_module)
-    return run_backtest(
-        reloaded_module.Trader(),
-        FileSystemReader(data_root),
-        ROUND_NUM,
-        day_num,
-        print_output=False,
-        trade_matching_mode=TradeMatchingMode(match_trades),
-        no_names=False,
-        show_progress_bar=False,
-    )
+def exact_cmd(
+    strategy: Path,
+    day_token: str,
+    *,
+    data_root: Path,
+    match_trades: str,
+    no_out: bool = True,
+    merge_pnl: bool = False,
+    vis: bool = False,
+    out: Path | None = None,
+) -> list[str]:
+    cmd = [
+        str(BACKTESTER_PYTHON),
+        "-m",
+        "prosperitybt",
+        str(strategy),
+        day_token,
+        "--season",
+        "prosperity4",
+        "--config",
+        str(CONFIG_PATH),
+        "--data",
+        str(data_root),
+        "--no-progress",
+        "--match-trades",
+        match_trades,
+    ]
+    if merge_pnl:
+        cmd.append("--merge-pnl")
+    if no_out:
+        cmd.append("--no-out")
+    if vis:
+        cmd.append("--vis")
+    if out is not None:
+        cmd.extend(["--out", str(out)])
+    return cmd
 
 
 def run_exact_day(strategy: Path, day_token: str, *, data_root: Path, match_trades: str) -> ExactDayResult:
-    day_num = parse_day_token(day_token)
-    result = run_exact_backtest(strategy, day_num, data_root=data_root, match_trades=match_trades)
-    products = final_product_pnls(result)
-    return ExactDayResult(day=day_num, total=float(sum(products.values())), products=products, stdout="")
+    return parse_exact_stdout(run_command(exact_cmd(strategy, day_token, data_root=data_root, match_trades=match_trades), cwd=ROOT))
 
 
 def run_exact_suite(strategy: Path, *, data_root: Path, match_trades: str) -> dict[str, Any]:
@@ -788,35 +695,19 @@ def run_exact_suite(strategy: Path, *, data_root: Path, match_trades: str) -> di
     }
 
 
-def write_exact_log(strategy: Path, day_tokens: list[str], *, data_root: Path, match_trades: str, out: Path) -> BacktestResult:
-    results = [run_exact_backtest(strategy, parse_day_token(day_token), data_root=data_root, match_trades=match_trades) for day_token in day_tokens]
-    merged = reduce(lambda left, right: merge_results(left, right, True, True), results)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    write_output(out, merged)
-    return merged
-
-
 def run_exact_merged(strategy: Path, *, data_root: Path, match_trades: str, out: Path | None = None, vis: bool = False) -> str:
-    output_path = out if out is not None else RESULTS_DIR / f"{timestamp_slug()}_{strategy.stem}_round4_exact.log"
-    write_exact_log(
-        strategy,
-        [day_token for day_token, _ in DAY_SPECS],
-        data_root=data_root,
-        match_trades=match_trades,
-        out=output_path,
-    )
-    summary = load_local_log_summary(output_path)
-    if vis:
-        open_visualizer(output_path)
-    return json.dumps(
-        {
-            "logPath": str(output_path),
-            "finalTotal": summary["finalTotal"],
-            "finalByProduct": summary["finalByProduct"],
-            "tradeCount": summary["tradeCount"],
-            "days": summary["days"],
-        },
-        indent=2,
+    return run_command(
+        exact_cmd(
+            strategy,
+            "4",
+            data_root=data_root,
+            match_trades=match_trades,
+            no_out=out is None and not vis,
+            merge_pnl=True,
+            vis=vis,
+            out=out,
+        ),
+        cwd=ROOT,
     )
 
 
@@ -833,17 +724,20 @@ def mc_cmd(
     seed: int,
     price_sigma: float,
     volume_noise: float,
-    output_dir: Path,
+    out_json: Path,
     match_trades: str,
 ) -> list[str]:
     return [
         str(BACKTESTER_PYTHON),
-        str(MONTE_CARLO_SCRIPT),
+        "-m",
+        "prosperity4mcbt",
+        "--round",
+        str(ROUND_NUM),
         str(strategy),
         "--data",
         str(data_root),
-        "--round",
-        str(ROUND_NUM),
+        "--config",
+        str(CONFIG_PATH),
         "--sessions",
         str(sessions),
         "--sample-sessions",
@@ -854,8 +748,8 @@ def mc_cmd(
         str(price_sigma),
         "--volume-noise",
         str(volume_noise),
-        "--output",
-        str(output_dir),
+        "--out",
+        str(out_json),
         "--match-trades",
         match_trades,
     ]
@@ -898,6 +792,7 @@ def run_mc_suite(
     if output_dir is None:
         output_dir = mc_output_dir(strategy, label)
     output_dir.mkdir(parents=True, exist_ok=True)
+    out_json = output_dir / "dashboard.json"
     run_command(
         mc_cmd(
             strategy,
@@ -907,12 +802,11 @@ def run_mc_suite(
             seed=seed,
             price_sigma=price_sigma,
             volume_noise=volume_noise,
-            output_dir=output_dir,
+            out_json=out_json,
             match_trades=match_trades,
         ),
         cwd=ROOT,
     )
-    out_json = output_dir / "dashboard.json"
     dashboard = load_mc_dashboard(out_json)
     return extract_mc_summary(
         dashboard,
@@ -1902,7 +1796,7 @@ def command_scorecard(args: argparse.Namespace) -> None:
     payload = {
         "round": ROUND_NUM,
         "dataRoot": str(data_root),
-        "monteCarloScript": str(MONTE_CARLO_SCRIPT),
+        "configPath": str(CONFIG_PATH),
         "backtesterRoot": str(BACKTESTER_ROOT),
         "generatedAt": datetime.now().isoformat(),
         "results": results,
@@ -1978,12 +1872,16 @@ def command_compare_official(args: argparse.Namespace) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     local_log_path = output_dir / "local_exact.log"
-    write_exact_log(
-        strategy,
-        [day_token],
-        data_root=data_root,
-        match_trades=args.match_trades,
-        out=local_log_path,
+    run_command(
+        exact_cmd(
+            strategy,
+            day_token,
+            data_root=data_root,
+            match_trades=args.match_trades,
+            no_out=False,
+            out=local_log_path,
+        ),
+        cwd=ROOT,
     )
     local_summary = load_local_log_summary(local_log_path)
 
@@ -2018,7 +1916,7 @@ def command_compare_official(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Round 4 research backtester with public-day replay, generalization checks, counterparty analytics, and Monte Carlo robustness."
+        description="Round 4 research backtester around prosperitybt / prosperity4mcbt, with fill sensitivity and counterparty analytics."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -2026,9 +1924,9 @@ def build_parser() -> argparse.ArgumentParser:
     exact.add_argument("strategy", nargs="?", help="Trader file path (defaults to round4_v2.py if present)")
     exact.add_argument("--day", help="Single day token like 4-1 or 4-3")
     exact.add_argument("--all-days", action="store_true", help="Run exact replay on 4-1, 4-2, 4-3 and print JSON summary")
-    exact.add_argument("--merge", action="store_true", help="Run prosperity3bt on the whole round with --merge-pnl")
-    exact.add_argument("--vis", action="store_true", help="Forward --vis to prosperity3bt in merge mode")
-    exact.add_argument("--out", help="Optional prosperity3bt log path in merge mode")
+    exact.add_argument("--merge", action="store_true", help="Run prosperitybt on the whole round with --merge-pnl")
+    exact.add_argument("--vis", action="store_true", help="Forward --vis to prosperitybt in merge mode")
+    exact.add_argument("--out", help="Optional prosperitybt log path in merge mode")
     exact.add_argument("--match-trades", default="worse", choices=["all", "worse", "none"], help="Official-like default is worse")
     exact.add_argument("--timeline", default="final", choices=["final", "official"], help="Use the longer final-style timeline or the official-log calibration window")
     exact.add_argument("--max-timestamp", type=int, help="Optional custom timestamp cutoff. Overrides --timeline.")

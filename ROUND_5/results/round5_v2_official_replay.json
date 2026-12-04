@@ -1,0 +1,239 @@
+{
+  "strategy": "ROUND_5/round5_v2.py",
+  "timeline": "official",
+  "fillModel": "official",
+  "days": [
+    {
+      "day": 2,
+      "finalTotalPnl": 36439.5,
+      "topProducts": [
+        [
+          "SLEEP_POD_POLYESTER",
+          10429.0
+        ],
+        [
+          "MICROCHIP_SQUARE",
+          8416.0
+        ],
+        [
+          "MICROCHIP_RECTANGLE",
+          7453.0
+        ],
+        [
+          "PANEL_4X4",
+          -4891.0
+        ],
+        [
+          "ROBOT_IRONING",
+          4498.0
+        ],
+        [
+          "TRANSLATOR_VOID_BLUE",
+          3270.0
+        ],
+        [
+          "UV_VISOR_AMBER",
+          2665.0
+        ],
+        [
+          "PANEL_2X2",
+          2204.5
+        ],
+        [
+          "OXYGEN_SHAKE_EVENING_BREATH",
+          2117.0
+        ],
+        [
+          "TRANSLATOR_ECLIPSE_CHARCOAL",
+          -2026.0
+        ]
+      ],
+      "fillStats": {
+        "aggressive_trades": 750,
+        "passive_trades": 345,
+        "aggressive_qty": 4775,
+        "passive_qty": 384,
+        "clipped_orders": 0,
+        "clipped_qty": 0
+      },
+      "tradeCount": 1095,
+      "logsCaptured": 1000
+    },
+    {
+      "day": 3,
+      "finalTotalPnl": 10683.5,
+      "topProducts": [
+        [
+          "SLEEP_POD_NYLON",
+          9934.0
+        ],
+        [
+          "SLEEP_POD_POLYESTER",
+          -9709.0
+        ],
+        [
+          "SLEEP_POD_COTTON",
+          3338.0
+        ],
+        [
+          "TRANSLATOR_VOID_BLUE",
+          2051.0
+        ],
+        [
+          "SLEEP_POD_LAMB_WOOL",
+          1974.0
+        ],
+        [
+          "TRANSLATOR_ECLIPSE_CHARCOAL",
+          -1721.0
+        ],
+        [
+          "PANEL_4X4",
+          1680.0
+        ],
+        [
+          "OXYGEN_SHAKE_EVENING_BREATH",
+          1506.0
+        ],
+        [
+          "ROBOT_LAUNDRY",
+          1025.5
+        ],
+        [
+          "TRANSLATOR_ASTRO_BLACK",
+          -679.0
+        ]
+      ],
+      "fillStats": {
+        "aggressive_trades": 876,
+        "passive_trades": 392,
+        "aggressive_qty": 5283,
+        "passive_qty": 430,
+        "clipped_orders": 0,
+        "clipped_qty": 0
+      },
+      "tradeCount": 1268,
+      "logsCaptured": 1000
+    },
+    {
+      "day": 4,
+      "finalTotalPnl": 36854.0,
+      "topProducts": [
+        [
+          "MICROCHIP_RECTANGLE",
+          5855.0
+        ],
+        [
+          "TRANSLATOR_ECLIPSE_CHARCOAL",
+          5747.0
+        ],
+        [
+          "SLEEP_POD_POLYESTER",
+          4382.0
+        ],
+        [
+          "MICROCHIP_SQUARE",
+          4183.0
+        ],
+        [
+          "PANEL_4X4",
+          3575.0
+        ],
+        [
+          "TRANSLATOR_GRAPHITE_MIST",
+          3270.5
+        ],
+        [
+          "SLEEP_POD_COTTON",
+          3081.0
+        ],
+        [
+          "TRANSLATOR_VOID_BLUE",
+          2690.0
+        ],
+        [
+          "OXYGEN_SHAKE_EVENING_BREATH",
+          -1785.0
+        ],
+        [
+          "TRANSLATOR_ASTRO_BLACK",
+          1602.0
+        ]
+      ],
+      "fillStats": {
+        "aggressive_trades": 1070,
+        "passive_trades": 307,
+        "aggressive_qty": 6375,
+        "passive_qty": 344,
+        "clipped_orders": 0,
+        "clipped_qty": 0
+      },
+      "tradeCount": 1377,
+      "logsCaptured": 1000
+    }
+  ],
+  "overall": {
+    "totalPnl": 83977.0,
+    "productPnl": {
+      "GALAXY_SOUNDS_BLACK_HOLES": 0.0,
+      "GALAXY_SOUNDS_DARK_MATTER": 0.0,
+      "GALAXY_SOUNDS_PLANETARY_RINGS": 0.0,
+      "GALAXY_SOUNDS_SOLAR_FLAMES": 0.0,
+      "GALAXY_SOUNDS_SOLAR_WINDS": 0.0,
+      "MICROCHIP_CIRCLE": 0.0,
+      "MICROCHIP_OVAL": 0.0,
+      "MICROCHIP_RECTANGLE": 13357.0,
+      "MICROCHIP_SQUARE": 12666.0,
+      "MICROCHIP_TRIANGLE": 0.0,
+      "OXYGEN_SHAKE_CHOCOLATE": 0.0,
+      "OXYGEN_SHAKE_EVENING_BREATH": 1838.0,
+      "OXYGEN_SHAKE_GARLIC": 0.0,
+      "OXYGEN_SHAKE_MINT": 0.0,
+      "OXYGEN_SHAKE_MORNING_BREATH": 0.0,
+      "PANEL_1X2": 0.0,
+      "PANEL_1X4": 0.0,
+      "PANEL_2X2": 4364.0,
+      "PANEL_2X4": 0.0,
+      "PANEL_4X4": 364.0,
+      "PEBBLES_L": 0.0,
+      "PEBBLES_M": 0.0,
+      "PEBBLES_S": 0.0,
+      "PEBBLES_XL": 0.0,
+      "PEBBLES_XS": 0.0,
+      "ROBOT_DISHES": 0.0,
+      "ROBOT_IRONING": 4826.0,
+      "ROBOT_LAUNDRY": 2388.0,
+      "ROBOT_MOPPING": 0.0,
+      "ROBOT_VACUUMING": 0.0,
+      "SLEEP_POD_COTTON": 5756.0,
+      "SLEEP_POD_LAMB_WOOL": 2600.0,
+      "SLEEP_POD_NYLON": 10286.5,
+      "SLEEP_POD_POLYESTER": 5102.0,
+      "SLEEP_POD_SUEDE": 0.0,
+      "SNACKPACK_CHOCOLATE": 0.0,
+      "SNACKPACK_PISTACHIO": 0.0,
+      "SNACKPACK_RASPBERRY": 0.0,
+      "SNACKPACK_STRAWBERRY": 1409.0,
+      "SNACKPACK_VANILLA": 0.0,
+      "TRANSLATOR_ASTRO_BLACK": 1292.0,
+      "TRANSLATOR_ECLIPSE_CHARCOAL": 2000.0,
+      "TRANSLATOR_GRAPHITE_MIST": 5232.5,
+      "TRANSLATOR_SPACE_GRAY": 0.0,
+      "TRANSLATOR_VOID_BLUE": 8011.0,
+      "UV_VISOR_AMBER": 2485.0,
+      "UV_VISOR_MAGENTA": 0.0,
+      "UV_VISOR_ORANGE": 0.0,
+      "UV_VISOR_RED": 0.0,
+      "UV_VISOR_YELLOW": 0.0
+    },
+    "fillStats": {
+      "aggressive_trades": 2696,
+      "passive_trades": 1044,
+      "aggressive_qty": 16433,
+      "passive_qty": 1158,
+      "clipped_orders": 0,
+      "clipped_qty": 0
+    },
+    "tradeCount": 3740
+  }
+}

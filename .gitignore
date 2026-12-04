@@ -1,0 +1,37 @@
+# Local environments and generated build output
+.venv/
+venv/
+node_modules/
+dist/
+target/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Credentials, browser state, and local agent configuration
+.env
+.env.*
+!.env.example
+.prosperity_token
+.prosperity_refresh
+.browser_session/
+*.pem
+*.key
+AGENTS.md
+CLAUDE.md
+.codex/
+.agents/
+
+# Reproducible local runs; curated historical evidence is added explicitly
+backtests/
+results/
+*.log
+tmp/
+grab_token.py
+submit.py
+outputs/

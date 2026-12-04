@@ -1,0 +1,145 @@
+{
+  "day": 2,
+  "baseline_full_walkforward": {
+    "day": 2,
+    "total": 27339.0,
+    "products": {
+      "HYDROGEL_PACK": 16746.0,
+      "VELVETFRUIT_EXTRACT": 8414.0,
+      "VEV_4000": 2179.0,
+      "VEV_4500": 0.0,
+      "VEV_5000": 0.0,
+      "VEV_5100": 0.0,
+      "VEV_5200": 0.0,
+      "VEV_5300": 0.0,
+      "VEV_5400": 0.0,
+      "VEV_5500": 0.0,
+      "VEV_6000": 0.0,
+      "VEV_6500": 0.0
+    }
+  },
+  "baseline_current_g1": {
+    "day": 2,
+    "total": 27068.0,
+    "products": {
+      "HYDROGEL_PACK": 16746.0,
+      "VELVETFRUIT_EXTRACT": 8674.0,
+      "VEV_4000": 1648.0,
+      "VEV_4500": 0.0,
+      "VEV_5000": 0.0,
+      "VEV_5100": 0.0,
+      "VEV_5200": 0.0,
+      "VEV_5300": 0.0,
+      "VEV_5400": 0.0,
+      "VEV_5500": 0.0,
+      "VEV_6000": 0.0,
+      "VEV_6500": 0.0
+    }
+  },
+  "ablations": [
+    {
+      "name": "no_option_fair_residual",
+      "description": "Treat VEV_4000 market mid as fair, removing the model fair residual from the option leg.",
+      "trader_path": "ROUND_3/model/ablations/no_option_fair_residual.py",
+      "total": 26776.0,
+      "hydro": 16746.0,
+      "ve": 9014.0,
+      "v4000": 1016.0,
+      "diff_vs_full_total": -563.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": 600.0,
+      "diff_vs_full_v4000": -1163.0
+    },
+    {
+      "name": "ve_state_off",
+      "description": "Zero all VE state weights so the model stays effectively mixed / scoreless.",
+      "trader_path": "ROUND_3/model/ablations/ve_state_off.py",
+      "total": 27142.0,
+      "hydro": 16746.0,
+      "ve": 8304.0,
+      "v4000": 2091.0,
+      "diff_vs_full_total": -197.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": -110.0,
+      "diff_vs_full_v4000": -88.0
+    },
+    {
+      "name": "no_ve_micro_dev",
+      "description": "Remove VE microprice deviation from the VE state score.",
+      "trader_path": "ROUND_3/model/ablations/no_ve_micro_dev.py",
+      "total": 27248.0,
+      "hydro": 16746.0,
+      "ve": 8426.0,
+      "v4000": 2075.0,
+      "diff_vs_full_total": -91.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": 12.0,
+      "diff_vs_full_v4000": -104.0
+    },
+    {
+      "name": "no_bias_memory",
+      "description": "Disable adaptive VEV_4000 bias memory and use raw Black-Scholes fair only.",
+      "trader_path": "ROUND_3/model/ablations/no_bias_memory.py",
+      "total": 27309.0,
+      "hydro": 16746.0,
+      "ve": 8414.0,
+      "v4000": 2149.0,
+      "diff_vs_full_total": -30.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": 0.0,
+      "diff_vs_full_v4000": -30.0
+    },
+    {
+      "name": "no_iv_strip",
+      "description": "Disable dynamic strip-implied vol sensing; fall back to static sigma only.",
+      "trader_path": "ROUND_3/model/ablations/no_iv_strip.py",
+      "total": 27334.0,
+      "hydro": 16746.0,
+      "ve": 8409.0,
+      "v4000": 2179.0,
+      "diff_vs_full_total": -5.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": -5.0,
+      "diff_vs_full_v4000": 0.0
+    },
+    {
+      "name": "no_ve_imbalance_l1",
+      "description": "Remove top-of-book imbalance from the VE state score.",
+      "trader_path": "ROUND_3/model/ablations/no_ve_imbalance_l1.py",
+      "total": 27360.0,
+      "hydro": 16746.0,
+      "ve": 8586.0,
+      "v4000": 2028.0,
+      "diff_vs_full_total": 21.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": 172.0,
+      "diff_vs_full_v4000": -151.0
+    },
+    {
+      "name": "no_ve_anchor_dev",
+      "description": "Remove VE anchor deviation from the VE state score.",
+      "trader_path": "ROUND_3/model/ablations/no_ve_anchor_dev.py",
+      "total": 27396.0,
+      "hydro": 16746.0,
+      "ve": 8426.0,
+      "v4000": 2224.0,
+      "diff_vs_full_total": 57.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": 12.0,
+      "diff_vs_full_v4000": 45.0
+    },
+    {
+      "name": "no_option_state_edge",
+      "description": "Zero the VE-state / spread / TTE option edge lookup table.",
+      "trader_path": "ROUND_3/model/ablations/no_option_state_edge.py",
+      "total": 27570.0,
+      "hydro": 16746.0,
+      "ve": 8638.0,
+      "v4000": 2186.0,
+      "diff_vs_full_total": 231.0,
+      "diff_vs_full_hydro": 0.0,
+      "diff_vs_full_ve": 224.0,
+      "diff_vs_full_v4000": 7.0
+    }
+  ]
+}

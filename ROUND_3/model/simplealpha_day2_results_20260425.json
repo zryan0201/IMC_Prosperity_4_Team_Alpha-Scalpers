@@ -1,0 +1,153 @@
+{
+  "day": 2,
+  "baseline_full_walkforward": {
+    "day": 2,
+    "total": 27339.0,
+    "products": {
+      "HYDROGEL_PACK": 16746.0,
+      "VELVETFRUIT_EXTRACT": 8414.0,
+      "VEV_4000": 2179.0,
+      "VEV_4500": 0.0,
+      "VEV_5000": 0.0,
+      "VEV_5100": 0.0,
+      "VEV_5200": 0.0,
+      "VEV_5300": 0.0,
+      "VEV_5400": 0.0,
+      "VEV_5500": 0.0,
+      "VEV_6000": 0.0,
+      "VEV_6500": 0.0
+    }
+  },
+  "baseline_no_option_edge": {
+    "day": 2,
+    "total": 27570.0,
+    "products": {
+      "HYDROGEL_PACK": 16746.0,
+      "VELVETFRUIT_EXTRACT": 8638.0,
+      "VEV_4000": 2186.0,
+      "VEV_4500": 0.0,
+      "VEV_5000": 0.0,
+      "VEV_5100": 0.0,
+      "VEV_5200": 0.0,
+      "VEV_5300": 0.0,
+      "VEV_5400": 0.0,
+      "VEV_5500": 0.0,
+      "VEV_6000": 0.0,
+      "VEV_6500": 0.0
+    }
+  },
+  "baseline_current_g1": {
+    "day": 2,
+    "total": 27068.0,
+    "products": {
+      "HYDROGEL_PACK": 16746.0,
+      "VELVETFRUIT_EXTRACT": 8674.0,
+      "VEV_4000": 1648.0,
+      "VEV_4500": 0.0,
+      "VEV_5000": 0.0,
+      "VEV_5100": 0.0,
+      "VEV_5200": 0.0,
+      "VEV_5300": 0.0,
+      "VEV_5400": 0.0,
+      "VEV_5500": 0.0,
+      "VEV_6000": 0.0,
+      "VEV_6500": 0.0
+    }
+  },
+  "variants": [
+    {
+      "name": "simplealpha_pruned_state",
+      "description": "Keep option fair residual, zero option state edge, and prune VE state by removing imbalance_l1 and anchor_dev.",
+      "trader_path": "ROUND_3/model/simplealpha/simplealpha_pruned_state.py",
+      "weights_mode": "pruned_state",
+      "weights_scale_factor": 0.48613864400234386,
+      "ve_state_weights": {
+        "imbalance_l1": 0.0,
+        "micro_dev": -0.15238975738775212,
+        "anchor_dev": 0.0,
+        "imbalance_l3": -0.015035743442198334,
+        "continuation_flag": 0.0018894524087764027,
+        "ret_1": -0.0025701136063863393,
+        "ret_5": -0.0025701136063865466,
+        "trade_imbalance_5": -0.002239340515129387
+      },
+      "ve_state_thresh_up": 0.0072009585921625225,
+      "ve_state_thresh_down": -0.006721629755959945,
+      "train_state_counts": {
+        "strong_up": 6597,
+        "mixed": 6796,
+        "strong_down": 6597
+      },
+      "total": 27989.0,
+      "hydro": 16746.0,
+      "ve": 8829.0,
+      "v4000": 2414.0,
+      "diff_vs_full_walkforward": 650.0,
+      "diff_vs_no_option_edge": 419.0,
+      "diff_vs_g1": 921.0
+    },
+    {
+      "name": "simplealpha_micro_only",
+      "description": "Keep option fair residual, zero option state edge, and use micro_dev as the only VE state factor.",
+      "trader_path": "ROUND_3/model/simplealpha/simplealpha_micro_only.py",
+      "weights_mode": "micro_only",
+      "weights_scale_factor": 0.4775183957523594,
+      "ve_state_weights": {
+        "imbalance_l1": 0.0,
+        "micro_dev": -0.14968757035603983,
+        "anchor_dev": 0.0,
+        "imbalance_l3": 0.0,
+        "continuation_flag": 0.0,
+        "ret_1": 0.0,
+        "ret_5": 0.0,
+        "trade_imbalance_5": 0.0
+      },
+      "ve_state_thresh_up": 0.0,
+      "ve_state_thresh_down": 0.0,
+      "train_state_counts": {
+        "strong_up": 14084,
+        "mixed": 0,
+        "strong_down": 5906
+      },
+      "total": 27969.0,
+      "hydro": 16746.0,
+      "ve": 8731.0,
+      "v4000": 2492.0,
+      "diff_vs_full_walkforward": 630.0,
+      "diff_vs_no_option_edge": 399.0,
+      "diff_vs_g1": 901.0
+    },
+    {
+      "name": "simplealpha_optionfair_only",
+      "description": "Keep the VEV_4000 fair-residual core, zero option state edge, and switch off VE state scoring entirely.",
+      "trader_path": "ROUND_3/model/simplealpha/simplealpha_optionfair_only.py",
+      "weights_mode": "all_zero",
+      "weights_scale_factor": 1.0,
+      "ve_state_weights": {
+        "imbalance_l1": 0.0,
+        "micro_dev": 0.0,
+        "anchor_dev": 0.0,
+        "imbalance_l3": 0.0,
+        "continuation_flag": 0.0,
+        "ret_1": 0.0,
+        "ret_5": 0.0,
+        "trade_imbalance_5": 0.0
+      },
+      "ve_state_thresh_up": 1.0,
+      "ve_state_thresh_down": -1.0,
+      "train_state_counts": {
+        "strong_up": 0,
+        "mixed": 19990,
+        "strong_down": 0
+      },
+      "total": 27824.0,
+      "hydro": 16746.0,
+      "ve": 8591.0,
+      "v4000": 2487.0,
+      "diff_vs_full_walkforward": 485.0,
+      "diff_vs_no_option_edge": 254.0,
+      "diff_vs_g1": 756.0
+    }
+  ],
+  "methodology_note": "These variants are inspired by day-2 ablation findings, so day 2 is no longer a perfectly clean unseen hold-out for model selection."
+}

@@ -1,0 +1,669 @@
+from __future__ import annotations
+
+import json
+import math
+from typing import Any
+
+try:
+    from datamodel import Order, OrderDepth, TradingState  # type: ignore
+except ImportError:
+    from prosperitybt.datamodel import Order, OrderDepth, TradingState  # type: ignore
+
+
+CONFIG = {
+    "ve": {
+        "open_lower": 5260.0,
+        "open_upper": 5278.0,
+        "open_center": 5269.0,
+        "open_width": 11.0,
+        "phase_1_end": 42000,
+        "phase_2_end": 80000,
+        "phase_open": -0.74,
+        "phase_mid": 0.56,
+        "phase_late": 0.08,
+        "conv_decay": 0.69,
+        "slow_decay": 0.94,
+        "unit": 34,
+        "maker": 0.78,
+        "cross": 0.52,
+        "core_gate": 0.92,
+        "core_frac": 0.42,
+        "core_cap": 56,
+        "direct_edge": 0.58,
+        "turn_pen": 0.18,
+        "risk_pen": 1.65,
+        "flip_pen": 18.0,
+        "budget_cap": 230.0,
+        "budget_div": 14.0,
+        "step": 2,
+    },
+    "hydro": {
+        "open_center": 9990.0,
+        "open_width": 16.0,
+        "conv_decay": 0.76,
+        "slow_decay": 0.95,
+        "unit": 15,
+        "maker": 3.60,
+        "cross": 1.34,
+        "core_gate": 1.02,
+        "core_frac": 0.28,
+        "core_cap": 8,
+        "direct_edge": 1.55,
+        "turn_pen": 0.15,
+        "risk_pen": 2.10,
+        "flip_pen": 9.0,
+        "budget_cap": 110.0,
+        "budget_div": 10.0,
+        "step": 2,
+        "ve_gate": 0.40,
+        "ve_conflict": 0.14,
+    },
+    "opts": {
+        "phase_gate": 0.55,
+        "state_gate": 0.85,
+        "neutral_scale": 0.60,
+        "VEV_4000": {
+            "unit": 8,
+            "maker": 1.00,
+            "cross": 1.95,
+            "core_gate": 0.95,
+            "core_frac": 0.32,
+            "core_cap": 12,
+            "direct_edge": 2.10,
+            "turn_pen": 0.28,
+            "risk_pen": 1.55,
+            "flip_pen": 10.0,
+            "budget_cap": 100.0,
+            "budget_div": 10.0,
+            "step": 2,
+            "carry": 4.8,
+        },
+        "VEV_4500": {
+            "unit": 9,
+            "maker": 0.90,
+            "cross": 1.75,
+            "core_gate": 0.90,
+            "core_frac": 0.30,
+            "core_cap": 14,
+            "direct_edge": 1.95,
+            "turn_pen": 0.30,
+            "risk_pen": 1.75,
+            "flip_pen": 9.0,
+            "budget_cap": 85.0,
+            "budget_div": 10.0,
+            "step": 2,
+            "carry": 3.2,
+        },
+        "VEV_5000": {
+            "unit": 10,
+            "maker": 0.82,
+            "cross": 1.58,
+            "core_gate": 1.05,
+            "core_frac": 0.24,
+            "core_cap": 10,
+            "direct_edge": 1.70,
+            "turn_pen": 0.42,
+            "risk_pen": 2.35,
+            "flip_pen": 14.0,
+            "budget_cap": 65.0,
+            "budget_div": 9.0,
+            "step": 2,
+            "carry": 1.8,
+        },
+    },
+}
+
+
+class Trader:
+    VE = "VELVETFRUIT_EXTRACT"
+    HYDRO = "HYDROGEL_PACK"
+    OPTS = ("VEV_4000", "VEV_4500", "VEV_5000")
+    LIMITS = {
+        VE: 200,
+        HYDRO: 200,
+        "VEV_4000": 300,
+        "VEV_4500": 300,
+        "VEV_5000": 300,
+    }
+
+    VE_CP_BASE = {"Mark 01": 1.00, "Mark 14": 0.75, "Mark 55": -0.95}
+    HY_CP_BASE = {"Mark 14": 1.05, "Mark 38": -1.05}
+    OPT_CP_BASE = {"Mark 14": 1.15, "Mark 38": -1.15}
+
+    def _load(self, trader_data: str) -> dict[str, Any]:
+        base = {
+            "last_t": -1,
+            "mid": {},
+            "ret": {},
+            "open_acc": {},
+            "open_n": {},
+            "budget": {},
+            "last_pos": {},
+            "conv": {},
+            "slow": {},
+            "pair": {},
+        }
+        if not trader_data:
+            return base
+        try:
+            raw = json.loads(trader_data)
+        except Exception:
+            return base
+        if isinstance(raw, dict):
+            base.update(raw)
+        return base
+
+    def _dump(self, store: dict[str, Any]) -> str:
+        return json.dumps(store, separators=(",", ":"))
+
+    def _reset_if_new_day(self, store: dict[str, Any], timestamp: int) -> None:
+        last_t = int(store.get("last_t", -1))
+        if last_t >= 0 and timestamp < last_t:
+            fresh = self._load("")
+            store.clear()
+            store.update(fresh)
+
+    def _best(self, depth: OrderDepth) -> tuple[int | None, int | None]:
+        return (max(depth.buy_orders) if depth.buy_orders else None, min(depth.sell_orders) if depth.sell_orders else None)
+
+    def _mid(self, depth: OrderDepth) -> float | None:
+        bid, ask = self._best(depth)
+        if bid is not None and ask is not None:
+            return (bid + ask) / 2.0
+        if bid is not None:
+            return float(bid)
+        if ask is not None:
+            return float(ask)
+        return None
+
+    def _imb(self, depth: OrderDepth) -> float:
+        bid, ask = self._best(depth)
+        if bid is None or ask is None:
+            return 0.0
+        b = max(0, int(depth.buy_orders.get(bid, 0)))
+        a = abs(int(depth.sell_orders.get(ask, 0)))
+        d = b + a
+        return 0.0 if d <= 0 else (b - a) / d
+
+    def _micro(self, depth: OrderDepth, mid: float | None) -> float:
+        if mid is None:
+            return 0.0
+        bid, ask = self._best(depth)
+        if bid is None or ask is None:
+            return 0.0
+        b = max(0, int(depth.buy_orders.get(bid, 0)))
+        a = abs(int(depth.sell_orders.get(ask, 0)))
+        d = b + a
+        if d <= 0:
+            return 0.0
+        micro = (ask * b + bid * a) / d
+        return micro - mid
+
+    def _room_buy(self, symbol: str, pos: int) -> int:
+        return max(0, self.LIMITS[symbol] - pos)
+
+    def _room_sell(self, symbol: str, pos: int) -> int:
+        return max(0, self.LIMITS[symbol] + pos)
+
+    def _append(self, orders: list[Order], symbol: str, price: int, qty: int) -> None:
+        if qty:
+            orders.append(Order(symbol, int(price), int(qty)))
+
+    def _compress(self, orders: list[Order]) -> list[Order]:
+        bucket: dict[tuple[str, int], int] = {}
+        for order in orders:
+            key = (order.symbol, int(order.price))
+            bucket[key] = bucket.get(key, 0) + int(order.quantity)
+        out: list[Order] = []
+        for (symbol, price), qty in bucket.items():
+            if qty:
+                out.append(Order(symbol, price, qty))
+        return sorted(out, key=lambda o: (o.symbol, o.price, o.quantity))
+
+    def _phase_name(self, t: int, cfg: dict[str, Any]) -> str:
+        if t < cfg["phase_1_end"]:
+            return "open"
+        if t < cfg["phase_2_end"]:
+            return "mid"
+        return "late"
+
+    def _phase_bias(self, phase: str, cfg: dict[str, Any]) -> float:
+        if phase == "open":
+            return cfg["phase_open"]
+        if phase == "mid":
+            return cfg["phase_mid"]
+        return cfg["phase_late"]
+
+    def _cp_score(self, trades: list[Any], priors: dict[str, float], scale: float) -> float:
+        raw = 0.0
+        for trade in trades:
+            q = abs(int(trade.quantity))
+            if q <= 0:
+                continue
+            raw += priors.get(trade.buyer, 0.0) * q
+            raw -= priors.get(trade.seller, 0.0) * q
+        return max(-3.0, min(3.0, raw / scale))
+
+    def _ve_priors(self, regime_hard: int, phase: str) -> dict[str, float]:
+        priors = dict(self.VE_CP_BASE)
+        if phase == "open":
+            priors["Mark 67"] = 0.58 if regime_hard >= 0 else 0.22
+            priors["Mark 22"] = -0.04
+        elif phase == "mid":
+            priors["Mark 67"] = 0.42 if regime_hard >= 0 else 0.18
+            priors["Mark 22"] = 0.00
+        else:
+            priors["Mark 67"] = -0.08 if regime_hard < 0 else 0.10
+            priors["Mark 22"] = 0.16 if regime_hard < 0 else -0.02
+        return priors
+
+    def _ve_pair_score(self, trades: list[Any], regime_hard: int, phase: str, prev: float) -> float:
+        raw = 0.0
+        for trade in trades:
+            q = abs(int(trade.quantity))
+            if q <= 0:
+                continue
+            buyer = trade.buyer
+            seller = trade.seller
+            if buyer == "Mark 01" and seller == "Mark 55":
+                raw += (1.10 if phase != "late" else 0.90) * q
+            elif buyer == "Mark 14" and seller == "Mark 55":
+                raw += (0.95 if phase == "mid" else 0.82) * q
+            elif buyer == "Mark 55" and seller == "Mark 01":
+                raw -= (1.12 if phase != "late" else 0.92) * q
+            elif buyer == "Mark 55" and seller == "Mark 14":
+                raw -= (0.88 if phase != "late" else 0.74) * q
+            elif buyer == "Mark 67" and seller in {"Mark 49", "Mark 22"} and q <= 6:
+                if phase != "late" and regime_hard >= 0:
+                    raw += (0.42 if seller == "Mark 49" else 0.22) * q
+                elif phase == "late" and regime_hard < 0:
+                    raw -= 0.10 * q
+        val = max(-2.4, min(2.4, raw / 18.0))
+        return 0.68 * prev + 0.32 * val
+
+    def _simple_pair_score(
+        self,
+        trades: list[Any],
+        rules: tuple[tuple[str, str, float], ...],
+        prev: float,
+        decay: float,
+        scale: float,
+        cap: float,
+    ) -> float:
+        raw = 0.0
+        for trade in trades:
+            q = abs(int(trade.quantity))
+            if q <= 0:
+                continue
+            for buyer, seller, score in rules:
+                if trade.buyer == buyer and trade.seller == seller:
+                    raw += score * q
+                    break
+        val = max(-cap, min(cap, raw / scale))
+        return decay * prev + (1.0 - decay) * val
+
+    def _update_budget(self, store: dict[str, Any], symbol: str, pos: int) -> float:
+        last_pos = int(store["last_pos"].get(symbol, pos))
+        budget = float(store["budget"].get(symbol, 0.0)) + abs(pos - last_pos)
+        store["budget"][symbol] = budget
+        store["last_pos"][symbol] = pos
+        return budget
+
+    def _utility_target(
+        self,
+        edge: float,
+        pos: int,
+        limit: int,
+        step: int,
+        risk_pen: float,
+        turn_pen: float,
+        flip_pen: float,
+        budget: float,
+        budget_cap: float,
+        budget_div: float,
+    ) -> int:
+        adj_turn = turn_pen * (1.0 + max(0.0, budget - budget_cap) / budget_div)
+        best_q = pos
+        best_u = -1e18
+        candidates = list(range(-limit, limit + 1, step))
+        if candidates[-1] != limit:
+            candidates.append(limit)
+        if candidates[0] != -limit:
+            candidates.insert(0, -limit)
+        if 0 not in candidates:
+            candidates.append(0)
+        for q in candidates:
+            inv_cost = risk_pen * (q * q) / max(1.0, limit)
+            turn_cost = adj_turn * abs(q - pos)
+            flip_cost = 0.0
+            if q * pos < 0:
+                flip_cost = flip_pen
+            utility = edge * q - inv_cost - turn_cost - flip_cost
+            if utility > best_u:
+                best_u = utility
+                best_q = q
+        return int(best_q)
+
+    def _sweep_core(
+        self,
+        symbol: str,
+        depth: OrderDepth,
+        pos: int,
+        target: int,
+        fair: float,
+        edge: float,
+        core_cap: int,
+    ) -> tuple[list[Order], int]:
+        orders: list[Order] = []
+        if target > pos:
+            room = min(self._room_buy(symbol, pos), core_cap, target - pos)
+            for ask in sorted(depth.sell_orders):
+                if room <= 0 or ask > fair - edge:
+                    break
+                qty = min(room, abs(int(depth.sell_orders[ask])))
+                if qty > 0:
+                    self._append(orders, symbol, ask, qty)
+                    pos += qty
+                    room -= qty
+        elif target < pos:
+            room = min(self._room_sell(symbol, pos), core_cap, pos - target)
+            for bid in sorted(depth.buy_orders, reverse=True):
+                if room <= 0 or bid < fair + edge:
+                    break
+                qty = min(room, int(depth.buy_orders[bid]))
+                if qty > 0:
+                    self._append(orders, symbol, bid, -qty)
+                    pos -= qty
+                    room -= qty
+        return orders, pos
+
+    def _execute(
+        self,
+        symbol: str,
+        depth: OrderDepth,
+        pos: int,
+        fair: float,
+        target: int,
+        confidence: float,
+        cfg: dict[str, Any],
+    ) -> list[Order]:
+        orders: list[Order] = []
+        bid, ask = self._best(depth)
+        if bid is None or ask is None:
+            return orders
+
+        gap = target - pos
+        if abs(gap) >= max(2, cfg["unit"] // 2) and confidence >= cfg["core_gate"]:
+            core_qty = min(cfg["core_cap"], max(cfg["unit"], int(round(cfg["core_frac"] * abs(gap)))))
+            core_target = pos + (core_qty if gap > 0 else -core_qty)
+            core_orders, pos = self._sweep_core(symbol, depth, pos, core_target, fair, cfg["direct_edge"], core_qty)
+            orders.extend(core_orders)
+
+        bid, ask = self._best(depth)
+        if bid is None or ask is None:
+            return orders
+
+        if target > pos and ask <= fair - cfg["cross"]:
+            qty = min(abs(int(depth.sell_orders[ask])), self._room_buy(symbol, pos), cfg["unit"] + max(0, target - pos))
+            if qty > 0:
+                self._append(orders, symbol, ask, qty)
+                pos += qty
+        elif target < pos and bid >= fair + cfg["cross"]:
+            qty = min(int(depth.buy_orders[bid]), self._room_sell(symbol, pos), cfg["unit"] + max(0, pos - target))
+            if qty > 0:
+                self._append(orders, symbol, bid, -qty)
+                pos -= qty
+
+        bid, ask = self._best(depth)
+        if bid is None or ask is None:
+            return orders
+        inside_bid = bid + 1 if ask - bid > 1 else bid
+        inside_ask = ask - 1 if ask - bid > 1 else ask
+        buy_px = min(inside_bid, int(round(fair - cfg["maker"])))
+        sell_px = max(inside_ask, int(round(fair + cfg["maker"])))
+        if target > pos and self._room_buy(symbol, pos) > 0 and buy_px < ask:
+            self._append(orders, symbol, buy_px, min(self._room_buy(symbol, pos), cfg["unit"]))
+        if target < pos and self._room_sell(symbol, pos) > 0 and sell_px > bid:
+            self._append(orders, symbol, sell_px, -min(self._room_sell(symbol, pos), cfg["unit"]))
+        return orders
+
+    def _ve_intent(self, state: TradingState, depth: OrderDepth, store: dict[str, Any]) -> tuple[float, int, float, dict[str, float]]:
+        cfg = CONFIG["ve"]
+        mid = self._mid(depth)
+        assert mid is not None
+        prev = float(store["mid"].get(self.VE, mid))
+        ret = mid - prev
+        store["mid"][self.VE] = mid
+        store["ret"][self.VE] = ret
+        if state.timestamp <= 3000:
+            store["open_acc"][self.VE] = float(store["open_acc"].get(self.VE, 0.0)) + mid
+            store["open_n"][self.VE] = int(store["open_n"].get(self.VE, 0)) + 1
+        open_avg = float(store["open_acc"].get(self.VE, mid)) / max(1, int(store["open_n"].get(self.VE, 1)))
+        open_score = max(-1.7, min(1.7, (cfg["open_center"] - open_avg) / cfg["open_width"]))
+        regime_hard = 1 if open_avg <= cfg["open_lower"] else (-1 if open_avg >= cfg["open_upper"] else 0)
+        phase = self._phase_name(state.timestamp, cfg)
+        phase_bias = self._phase_bias(phase, cfg)
+        pos = int(state.position.get(self.VE, 0))
+        budget = self._update_budget(store, self.VE, pos)
+        cp = self._cp_score(state.market_trades.get(self.VE, []), self._ve_priors(regime_hard, phase), scale=60.0)
+        pair = self._ve_pair_score(state.market_trades.get(self.VE, []), regime_hard, phase, float(store["pair"].get(self.VE, 0.0)))
+        store["pair"][self.VE] = pair
+        imb = self._imb(depth)
+        anchor = max(-2.0, min(2.0, (5250.0 - mid) / 18.0))
+        drive = phase_bias + 0.72 * open_score + 0.74 * cp + 0.68 * pair + 0.78 * imb + 0.16 * ret + 0.38 * anchor + 0.20 * regime_hard
+        conv = cfg["conv_decay"] * float(store["conv"].get(self.VE, 0.0)) + (1.0 - cfg["conv_decay"]) * drive
+        slow = cfg["slow_decay"] * float(store["slow"].get(self.VE, 0.0)) + (1.0 - cfg["slow_decay"]) * conv
+        store["conv"][self.VE] = conv
+        store["slow"][self.VE] = slow
+        confirm = 1.0 if ((phase_bias + 0.55 * open_score + 0.65 * pair) * conv > 0.22 and abs(conv) > 0.45) else 0.0
+        reentry = 1.0 if ((phase_bias + 0.45 * open_score) * ret < -1.2 and (cp + pair) * (phase_bias + 0.45 * open_score) > 0.0) else 0.0
+        fair = mid + 2.25 * phase_bias + 1.25 * open_score + 0.92 * cp + 1.05 * pair + 0.85 * imb + 1.55 * anchor + 0.58 * conv + 0.20 * slow + 0.18 * ret
+        edge = fair - mid + 0.35 * confirm * (1 if fair >= mid else -1) + 0.15 * reentry * (1 if fair >= mid else -1)
+        target = self._utility_target(
+            edge=edge,
+            pos=pos,
+            limit=self.LIMITS[self.VE],
+            step=cfg["step"],
+            risk_pen=cfg["risk_pen"] * max(0.8, 1.0 - 0.12 * min(2.0, abs(conv))),
+            turn_pen=cfg["turn_pen"],
+            flip_pen=cfg["flip_pen"],
+            budget=budget,
+            budget_cap=cfg["budget_cap"],
+            budget_div=cfg["budget_div"],
+        )
+        confidence = abs(edge) + 0.40 * abs(pair) + 0.25 * abs(conv) + 0.20 * confirm
+        info = {
+            "mid": mid,
+            "ret": ret,
+            "cp": cp,
+            "pair": pair,
+            "imb": imb,
+            "anchor": anchor,
+            "open_score": open_score,
+            "regime_hard": float(regime_hard),
+            "conv": conv,
+            "slow": slow,
+            "phase_bias": phase_bias,
+            "edge": edge,
+        }
+        return fair, target, confidence, info
+
+    def _hydro_intent(self, state: TradingState, depth: OrderDepth, store: dict[str, Any], ve_info: dict[str, float] | None) -> tuple[float, int, float]:
+        cfg = CONFIG["hydro"]
+        mid = self._mid(depth)
+        assert mid is not None
+        prev = float(store["mid"].get(self.HYDRO, mid))
+        ret = mid - prev
+        store["mid"][self.HYDRO] = mid
+        if state.timestamp <= 3000:
+            store["open_acc"][self.HYDRO] = float(store["open_acc"].get(self.HYDRO, 0.0)) + mid
+            store["open_n"][self.HYDRO] = int(store["open_n"].get(self.HYDRO, 0)) + 1
+        open_avg = float(store["open_acc"].get(self.HYDRO, mid)) / max(1, int(store["open_n"].get(self.HYDRO, 1)))
+        open_score = max(-1.7, min(1.7, (cfg["open_center"] - open_avg) / cfg["open_width"]))
+        pos = int(state.position.get(self.HYDRO, 0))
+        budget = self._update_budget(store, self.HYDRO, pos)
+        cp = self._cp_score(state.market_trades.get(self.HYDRO, []), self.HY_CP_BASE, scale=42.0)
+        pair = self._simple_pair_score(
+            state.market_trades.get(self.HYDRO, []),
+            (("Mark 14", "Mark 38", 1.35), ("Mark 38", "Mark 14", -1.35)),
+            float(store["pair"].get(self.HYDRO, 0.0)),
+            decay=0.58,
+            scale=8.0,
+            cap=2.8,
+        )
+        store["pair"][self.HYDRO] = pair
+        imb = self._imb(depth)
+        micro = self._micro(depth, mid)
+        anchor = max(-2.0, min(2.0, (10000.0 - mid) / 15.0))
+        ve_push = 0.0
+        active = 1.0
+        if ve_info is not None and abs(ve_info["edge"]) >= cfg["ve_gate"]:
+            same_side = anchor * ve_info["edge"] >= -cfg["ve_conflict"] and pair * ve_info["edge"] >= -0.05
+            active = 1.0 if same_side else 0.55
+            ve_push = 0.24 * ve_info["edge"] if same_side else -0.12 * abs(ve_info["edge"])
+        drive = 0.88 * anchor + 0.80 * pair + 0.34 * cp + 0.58 * imb + 0.18 * micro + 0.08 * ret + 0.12 * open_score + ve_push
+        conv = cfg["conv_decay"] * float(store["conv"].get(self.HYDRO, 0.0)) + (1.0 - cfg["conv_decay"]) * drive
+        slow = cfg["slow_decay"] * float(store["slow"].get(self.HYDRO, 0.0)) + (1.0 - cfg["slow_decay"]) * conv
+        store["conv"][self.HYDRO] = conv
+        store["slow"][self.HYDRO] = slow
+        fair = mid + 2.10 * anchor + 0.92 * pair + 0.45 * cp + 0.78 * imb + 0.22 * micro + 0.12 * conv + 0.16 * ve_push
+        edge = active * (fair - mid)
+        target = self._utility_target(
+            edge=edge,
+            pos=pos,
+            limit=self.LIMITS[self.HYDRO],
+            step=cfg["step"],
+            risk_pen=cfg["risk_pen"],
+            turn_pen=cfg["turn_pen"],
+            flip_pen=cfg["flip_pen"],
+            budget=budget,
+            budget_cap=cfg["budget_cap"],
+            budget_div=cfg["budget_div"],
+        )
+        confidence = abs(edge) + 0.35 * abs(pair)
+        return fair, target, confidence
+
+    def _option_intent(
+        self,
+        symbol: str,
+        state: TradingState,
+        depth: OrderDepth,
+        store: dict[str, Any],
+        ve_info: dict[str, float],
+        opt_cp: float,
+        opt_pair: float,
+    ) -> tuple[float, int, float]:
+        base = CONFIG["opts"][symbol]
+        global_cfg = CONFIG["opts"]
+        mid = self._mid(depth)
+        assert mid is not None
+        pos = int(state.position.get(symbol, 0))
+        budget = self._update_budget(store, symbol, pos)
+        strike = int(symbol.split("_", 1)[1])
+        intrinsic = max(0.0, ve_info["mid"] - strike)
+        fair = intrinsic + base["carry"] + (2.25 if symbol == "VEV_4000" else 2.55 if symbol == "VEV_4500" else 2.95) * ve_info["phase_bias"]
+        fair += (2.35 if symbol == "VEV_4000" else 2.55 if symbol == "VEV_4500" else 2.80) * ve_info["conv"]
+        fair += (1.00 if symbol == "VEV_4000" else 1.10 if symbol == "VEV_4500" else 1.30) * ve_info["slow"]
+        fair += (0.18 if symbol == "VEV_4000" else 0.22 if symbol == "VEV_4500" else 0.28) * ve_info["ret"]
+        if symbol == "VEV_4000":
+            fair += 0.95 * opt_cp + 0.80 * opt_pair
+        edge = fair - mid
+        score = edge
+        if symbol == "VEV_4000":
+            score += 2.2 * ve_info["conv"] + 0.8 * opt_pair
+        elif symbol == "VEV_4500":
+            score += 2.4 * ve_info["conv"] + 0.8 * ve_info["phase_bias"]
+        else:
+            score += 2.8 * ve_info["conv"] + 1.1 * ve_info["phase_bias"]
+            strong_mid = (
+                abs(ve_info["regime_hard"]) > 0
+                and abs(ve_info["edge"]) >= global_cfg["phase_gate"]
+                and abs(ve_info["conv"]) >= global_cfg["state_gate"]
+                and ve_info["phase_bias"] > 0.0
+            )
+            if not strong_mid:
+                score *= 0.20
+                fair = 0.60 * fair + 0.40 * intrinsic
+        if abs(ve_info["regime_hard"]) == 0:
+            score *= global_cfg["neutral_scale"]
+        target = self._utility_target(
+            edge=score,
+            pos=pos,
+            limit=self.LIMITS[symbol],
+            step=base["step"],
+            risk_pen=base["risk_pen"],
+            turn_pen=base["turn_pen"],
+            flip_pen=base["flip_pen"],
+            budget=budget,
+            budget_cap=base["budget_cap"],
+            budget_div=base["budget_div"],
+        )
+        confidence = abs(score)
+        return fair, target, confidence
+
+    def run(self, state: TradingState):
+        store = self._load(state.traderData)
+        self._reset_if_new_day(store, state.timestamp)
+        result: dict[str, list[Order]] = {symbol: [] for symbol in state.order_depths}
+
+        ve_info: dict[str, float] | None = None
+        ve_depth = state.order_depths.get(self.VE)
+        if ve_depth is not None and self._mid(ve_depth) is not None:
+            fair, target, confidence, ve_info = self._ve_intent(state, ve_depth, store)
+            result[self.VE] = self._compress(
+                self._execute(
+                    self.VE,
+                    ve_depth,
+                    int(state.position.get(self.VE, 0)),
+                    fair,
+                    target,
+                    confidence,
+                    CONFIG["ve"],
+                )
+            )
+
+        hydro_depth = state.order_depths.get(self.HYDRO)
+        if hydro_depth is not None and self._mid(hydro_depth) is not None:
+            fair, target, confidence = self._hydro_intent(state, hydro_depth, store, ve_info)
+            result[self.HYDRO] = self._compress(
+                self._execute(
+                    self.HYDRO,
+                    hydro_depth,
+                    int(state.position.get(self.HYDRO, 0)),
+                    fair,
+                    target,
+                    confidence,
+                    CONFIG["hydro"],
+                )
+            )
+
+        if ve_info is not None:
+            opt_cp = self._cp_score(state.market_trades.get("VEV_4000", []), self.OPT_CP_BASE, scale=18.0)
+            opt_pair = self._simple_pair_score(
+                state.market_trades.get("VEV_4000", []),
+                (("Mark 14", "Mark 38", 1.55), ("Mark 38", "Mark 14", -1.55)),
+                float(store["pair"].get("VEV_4000", 0.0)),
+                decay=0.60,
+                scale=5.0,
+                cap=3.0,
+            )
+            store["pair"]["VEV_4000"] = opt_pair
+            for symbol in self.OPTS:
+                depth = state.order_depths.get(symbol)
+                if depth is None or self._mid(depth) is None:
+                    continue
+                fair, target, confidence = self._option_intent(symbol, state, depth, store, ve_info, opt_cp, opt_pair)
+                result[symbol] = self._compress(
+                    self._execute(
+                        symbol,
+                        depth,
+                        int(state.position.get(symbol, 0)),
+                        fair,
+                        target,
+                        confidence,
+                        CONFIG["opts"][symbol],
+                    )
+                )
+
+        store["last_t"] = int(state.timestamp)
+        return result, 0, self._dump(store)

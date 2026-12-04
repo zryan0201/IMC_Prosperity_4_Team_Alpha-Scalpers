@@ -1,6 +1,6 @@
 {
-  "trader": "/Users/huang/Documents/New project/lh_r3_new_v11.py",
-  "data_dir": "/Users/huang/Desktop/imc/ROUND_4 Data",
+  "trader": "<historical-local-path>/lh_r3_new_v11.py",
+  "data_dir": "<historical-local-path>/ROUND_4 Data",
   "daily_table": [
     {
       "fill_model": "optimistic",

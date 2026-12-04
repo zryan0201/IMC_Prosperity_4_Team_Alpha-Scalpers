@@ -1,7 +1,7 @@
 {
-  "trader": "/Users/huang/Downloads/472002/472002.py",
+  "trader": "<historical-local-path>/472002.py",
   "round": 3,
-  "data_dir": "/Users/huang/Desktop/imc/ROUND_3",
+  "data_dir": "<historical-local-path>/ROUND_3",
   "days": [
     0,
     1,

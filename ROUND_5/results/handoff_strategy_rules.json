@@ -1,0 +1,17 @@
+{
+  "PEBBLES_M": {
+    "rule_id": "HR_003",
+    "handoff_slot": "BUY @ ASK_TOUCH",
+    "touch_bucket": "ASK_TOUCH",
+    "aggressor_side": "BUY",
+    "mode": "FOLLOW",
+    "target_side": "BUY",
+    "hold_steps": 10,
+    "min_qty": 4,
+    "limit": 2,
+    "spread_floor": 13,
+    "tier": "B",
+    "score_abs": 0.516058,
+    "event_share": 0.498447
+  }
+}

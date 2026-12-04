@@ -34,10 +34,10 @@ This package is intentionally skeptical. It is designed to reduce false confiden
 ```bash
 python3 -m imc_r4_backtester.run_backtest '/path/to/trader.py' \
   --round 4 \
-  --data-dir '/Users/huang/Desktop/imc/ROUND_4 Data' \
+  --data-dir 'ROUND_4/Data' \
   --profiles simulator,official \
   --fill-models optimistic,conservative,midpoint,queue_risk \
-  --results-dir '/Users/huang/Documents/New project/imc_r4_backtester/results_round4'
+  --results-dir 'backtests/markmirror_round4'
 ```
 
 ## Compare Against A Real Simulator Log
@@ -45,11 +45,11 @@ python3 -m imc_r4_backtester.run_backtest '/path/to/trader.py' \
 ```bash
 python3 -m imc_r4_backtester.run_backtest '/path/to/trader.py' \
   --round 4 \
-  --data-dir '/Users/huang/Desktop/imc/ROUND_4 Data' \
+  --data-dir 'ROUND_4/Data' \
   --profiles simulator \
   --fill-models queue_risk \
   --simulator-log '/path/to/real_simulator.log' \
-  --results-dir '/Users/huang/Documents/New project/imc_r4_backtester/results_round4'
+  --results-dir 'backtests/markmirror_round4'
 ```
 
 ## Outputs

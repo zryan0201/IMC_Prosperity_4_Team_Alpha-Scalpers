@@ -1,0 +1,110 @@
+{
+  "strategy": "ROUND_5/round5_v15.py",
+  "days": [
+    2,
+    3,
+    4
+  ],
+  "stepCount": 150000,
+  "eventCount": 6941,
+  "gateEventCount": 5166,
+  "missReasonCounts": {
+    "no_opposing_tape": 6755,
+    "insufficient_flow_after_costs": 9,
+    "inside_spread_no_fill": 16,
+    "quote_too_far": 10,
+    "queue_blocked": 5
+  },
+  "gateReasonCounts": {
+    "cooldown": 1075,
+    "cadence": 3831,
+    "pre_open": 260
+  },
+  "gateTypeCounts": {
+    "late_by_steps": 625,
+    "gate_closed_with_activity": 854,
+    "gate_closed_during_move": 3687
+  },
+  "products": [
+    {
+      "product": "MICROCHIP_SQUARE",
+      "passive_miss_count": 1669,
+      "passive_miss_qty": 1669,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -0.542,
+      "gate_event_count": 407,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 58
+    },
+    {
+      "product": "ROBOT_IRONING",
+      "passive_miss_count": 0,
+      "passive_miss_qty": 0,
+      "dominant_miss_reason": "",
+      "avg_signed_future_move_3": null,
+      "gate_event_count": 1066,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 0
+    },
+    {
+      "product": "SLEEP_POD_NYLON",
+      "passive_miss_count": 359,
+      "passive_miss_qty": 359,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -0.99,
+      "gate_event_count": 941,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 2
+    },
+    {
+      "product": "SNACKPACK_CHOCOLATE",
+      "passive_miss_count": 1692,
+      "passive_miss_qty": 1693,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -1.558,
+      "gate_event_count": 419,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 102
+    },
+    {
+      "product": "SNACKPACK_STRAWBERRY",
+      "passive_miss_count": 1070,
+      "passive_miss_qty": 1070,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -2.86,
+      "gate_event_count": 702,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 159
+    },
+    {
+      "product": "SNACKPACK_VANILLA",
+      "passive_miss_count": 195,
+      "passive_miss_qty": 195,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -2.562,
+      "gate_event_count": 842,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 152
+    },
+    {
+      "product": "TRANSLATOR_ECLIPSE_CHARCOAL",
+      "passive_miss_count": 541,
+      "passive_miss_qty": 541,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -6.321,
+      "gate_event_count": 173,
+      "dominant_gate_reason": "cooldown",
+      "late_by_steps_count": 25
+    },
+    {
+      "product": "TRANSLATOR_VOID_BLUE",
+      "passive_miss_count": 1269,
+      "passive_miss_qty": 1269,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -3.211,
+      "gate_event_count": 616,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 127
+    }
+  ]
+}

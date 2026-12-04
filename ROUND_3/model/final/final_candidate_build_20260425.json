@@ -1,0 +1,407 @@
+{
+  "fit_days": [
+    0,
+    1,
+    2
+  ],
+  "fit_params": {
+    "STATIC_SIGMA": 0.24195486077066464,
+    "STRIKE_SIGMA_OFFSET": {
+      "5200": 0.0,
+      "5300": 0.0022639749525710795,
+      "5400": -0.013357854289192922
+    },
+    "VE_STATE_WEIGHTS": {
+      "imbalance_l1": 0.35599668530447903,
+      "micro_dev": -0.27098457058779757,
+      "anchor_dev": -0.042999582038318857,
+      "imbalance_l3": -0.03813821034057224,
+      "continuation_flag": 0.004200557002880541,
+      "ret_1": -0.007026189188219044,
+      "ret_5": -0.007026189188219691,
+      "trade_imbalance_5": 0.003661776170614392
+    },
+    "VE_STATE_SCALE": {
+      "imbalance_l1": [
+        0.0,
+        0.3948879135341172
+      ],
+      "micro_dev": [
+        0.0,
+        0.9243296621910613
+      ],
+      "anchor_dev": [
+        -0.5,
+        15.620806593134343
+      ],
+      "imbalance_l3": [
+        0.0,
+        0.019912305505056273
+      ],
+      "continuation_flag": [
+        0.0,
+        0.4190968363608918
+      ],
+      "ret_1": [
+        0.00541424644685636,
+        0.4195521341073717
+      ],
+      "ret_5": [
+        0.00541424644685636,
+        0.4195521341073717
+      ],
+      "trade_imbalance_5": [
+        0.0,
+        0.21273403438840013
+      ]
+    },
+    "VE_STATE_THRESH_UP": 0.04039255786639221,
+    "VE_STATE_THRESH_DOWN": -0.04328010441500453,
+    "OPTION_STATE_EDGE": {
+      "('long(~8d)', 'strong_down', 'tight')": -0.383647798742207,
+      "('long(~8d)', 'strong_down', 'normal')": -0.3886148787505511,
+      "('long(~8d)', 'strong_down', 'wide')": -0.6442048517519309,
+      "('long(~8d)', 'mixed', 'tight')": 0.22428330522757778,
+      "('long(~8d)', 'mixed', 'normal')": -0.17382297551799147,
+      "('long(~8d)', 'mixed', 'wide')": -0.08769230769235666,
+      "('long(~8d)', 'strong_up', 'tight')": 0.656906906906782,
+      "('long(~8d)', 'strong_up', 'normal')": 0.39744880832480495,
+      "('long(~8d)', 'strong_up', 'wide')": 0.7974683544303452,
+      "('mid(~7d)', 'strong_down', 'tight')": -0.3802816901408354,
+      "('mid(~7d)', 'strong_down', 'normal')": -0.39667318982384864,
+      "('mid(~7d)', 'strong_down', 'wide')": -0.7505643340857798,
+      "('mid(~7d)', 'mixed', 'tight')": 0.1353591160221564,
+      "('mid(~7d)', 'mixed', 'normal')": 0.016497937757828533,
+      "('mid(~7d)', 'mixed', 'wide')": 0.18668407310709237,
+      "('mid(~7d)', 'strong_up', 'tight')": 0.6232665639445377,
+      "('mid(~7d)', 'strong_up', 'normal')": 0.4124374553252887,
+      "('mid(~7d)', 'strong_up', 'wide')": 0.45625,
+      "('short(~6d)', 'strong_down', 'tight')": -0.26510067114093955,
+      "('short(~6d)', 'strong_down', 'normal')": -0.3463928201587849,
+      "('short(~6d)', 'strong_down', 'wide')": -0.525844930417495,
+      "('short(~6d)', 'mixed', 'tight')": -0.013636363636363636,
+      "('short(~6d)', 'mixed', 'normal')": 0.1457507705856451,
+      "('short(~6d)', 'mixed', 'wide')": 0.2226027397260274,
+      "('short(~6d)', 'strong_up', 'tight')": 0.6825221238938053,
+      "('short(~6d)', 'strong_up', 'normal')": 0.4490541702493551,
+      "('short(~6d)', 'strong_up', 'wide')": 0.951851851851852
+    },
+    "HYDRO_MODEL_SCALE": {
+      "imbalance_l1": 0.05793920569220502,
+      "micro_dev": 0.23044920121476029,
+      "anchor_dev": 31.934681505361674,
+      "imbalance_l3": 0.016209830795187487
+    },
+    "train_rows": {
+      "ve": 29985,
+      "hydro": 30000,
+      "option_edge": 29970
+    }
+  },
+  "micro_variant": {
+    "weights": {
+      "imbalance_l1": 0.0,
+      "micro_dev": -0.14789399043533635,
+      "anchor_dev": 0.0,
+      "imbalance_l3": 0.0,
+      "continuation_flag": 0.0,
+      "ret_1": 0.0,
+      "ret_5": 0.0,
+      "trade_imbalance_5": 0.0
+    },
+    "scale_factor": 0.5457653552544959,
+    "th_up": 0.0,
+    "th_down": 0.0,
+    "train_state_counts": {
+      "strong_up": 21164,
+      "mixed": 0,
+      "strong_down": 8821
+    }
+  },
+  "files": {
+    "reference_full_alltrain": "ROUND_3/model/final/reference_full_alltrain.py",
+    "stable_no_option_edge": "ROUND_3/model/final/stable_no_option_edge.py",
+    "research_micro_only": "ROUND_3/model/final/research_micro_only.py",
+    "low_latency_micro_core": "ROUND_3/model/final/low_latency_micro_core.py"
+  },
+  "benchmarks": {
+    "current_g1": {
+      "median_seconds": 6.8939693961292505,
+      "per_day": [
+        {
+          "day": 0,
+          "total": 35898.0,
+          "products": {
+            "HYDROGEL_PACK": 17910.0,
+            "VELVETFRUIT_EXTRACT": 14910.0,
+            "VEV_4000": 3078.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 1,
+          "total": 43690.0,
+          "products": {
+            "HYDROGEL_PACK": 26260.0,
+            "VELVETFRUIT_EXTRACT": 14727.0,
+            "VEV_4000": 2702.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 2,
+          "total": 27068.0,
+          "products": {
+            "HYDROGEL_PACK": 16746.0,
+            "VELVETFRUIT_EXTRACT": 8674.0,
+            "VEV_4000": 1648.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        }
+      ],
+      "total": {
+        "count": 3.0,
+        "mean": 35552.0,
+        "std": 6790.312118501378,
+        "min": 27068.0,
+        "p05": 27951.0,
+        "p50": 35898.0,
+        "p95": 42910.799999999996,
+        "max": 43690.0
+      }
+    },
+    "stable_no_option_edge": {
+      "median_seconds": 6.885257166577503,
+      "per_day": [
+        {
+          "day": 0,
+          "total": 35851.0,
+          "products": {
+            "HYDROGEL_PACK": 17910.0,
+            "VELVETFRUIT_EXTRACT": 14979.0,
+            "VEV_4000": 2962.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 1,
+          "total": 44402.0,
+          "products": {
+            "HYDROGEL_PACK": 26260.0,
+            "VELVETFRUIT_EXTRACT": 14848.0,
+            "VEV_4000": 3294.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 2,
+          "total": 27890.0,
+          "products": {
+            "HYDROGEL_PACK": 16746.0,
+            "VELVETFRUIT_EXTRACT": 8974.0,
+            "VEV_4000": 2170.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        }
+      ],
+      "total": {
+        "count": 3.0,
+        "mean": 36047.666666666664,
+        "std": 6742.430043307004,
+        "min": 27890.0,
+        "p05": 28686.1,
+        "p50": 35851.0,
+        "p95": 43546.9,
+        "max": 44402.0
+      }
+    },
+    "research_micro_only": {
+      "median_seconds": 6.705463124904782,
+      "per_day": [
+        {
+          "day": 0,
+          "total": 35630.0,
+          "products": {
+            "HYDROGEL_PACK": 17910.0,
+            "VELVETFRUIT_EXTRACT": 15038.0,
+            "VEV_4000": 2682.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 1,
+          "total": 44328.0,
+          "products": {
+            "HYDROGEL_PACK": 26260.0,
+            "VELVETFRUIT_EXTRACT": 14586.0,
+            "VEV_4000": 3482.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 2,
+          "total": 27969.0,
+          "products": {
+            "HYDROGEL_PACK": 16746.0,
+            "VELVETFRUIT_EXTRACT": 8731.0,
+            "VEV_4000": 2492.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        }
+      ],
+      "total": {
+        "count": 3.0,
+        "mean": 35975.666666666664,
+        "std": 6683.005029342879,
+        "min": 27969.0,
+        "p05": 28735.100000000002,
+        "p50": 35630.0,
+        "p95": 43458.2,
+        "max": 44328.0
+      }
+    },
+    "low_latency_micro_core": {
+      "median_seconds": 5.221530916984193,
+      "per_day": [
+        {
+          "day": 0,
+          "total": 35630.0,
+          "products": {
+            "HYDROGEL_PACK": 17910.0,
+            "VELVETFRUIT_EXTRACT": 15038.0,
+            "VEV_4000": 2682.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 1,
+          "total": 44312.0,
+          "products": {
+            "HYDROGEL_PACK": 26260.0,
+            "VELVETFRUIT_EXTRACT": 14570.0,
+            "VEV_4000": 3482.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        },
+        {
+          "day": 2,
+          "total": 27970.0,
+          "products": {
+            "HYDROGEL_PACK": 16746.0,
+            "VELVETFRUIT_EXTRACT": 8732.0,
+            "VEV_4000": 2492.0,
+            "VEV_4500": 0.0,
+            "VEV_5000": 0.0,
+            "VEV_5100": 0.0,
+            "VEV_5200": 0.0,
+            "VEV_5300": 0.0,
+            "VEV_5400": 0.0,
+            "VEV_5500": 0.0,
+            "VEV_6000": 0.0,
+            "VEV_6500": 0.0
+          }
+        }
+      ],
+      "total": {
+        "count": 3.0,
+        "mean": 35970.666666666664,
+        "std": 6675.940949076434,
+        "min": 27970.0,
+        "p05": 28736.0,
+        "p50": 35630.0,
+        "p95": 43443.799999999996,
+        "max": 44312.0
+      }
+    }
+  },
+  "methodology_note": "These final candidates are fitted on all three public days. Use them as deployable/in-sample engineering candidates, not as out-of-sample proof.",
+  "latency_note": "low_latency_micro_core removes the strip implied-vol solve, removes option-state-edge lookup, drops unused products, and reduces VE state to a single micro_dev score."
+}

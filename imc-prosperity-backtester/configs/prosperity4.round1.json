@@ -1,0 +1,18 @@
+{
+  "season": "prosperity4",
+  "env_prefix": "PROSPERITYBT",
+  "observation_product": null,
+  "limits": {
+    "ASH_COATED_OSMIUM": 80,
+    "INTARIAN_PEPPER_ROOT": 80
+  },
+  "observation_fields": [
+    "bidPrice",
+    "askPrice",
+    "transportFees",
+    "exportTariff",
+    "importTariff",
+    "sugarPrice",
+    "sunlightIndex"
+  ]
+}

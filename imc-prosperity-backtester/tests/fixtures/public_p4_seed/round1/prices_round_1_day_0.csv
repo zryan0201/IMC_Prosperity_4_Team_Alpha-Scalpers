@@ -1,0 +1,7 @@
+day;timestamp;product;bid_price_1;bid_volume_1;bid_price_2;bid_volume_2;bid_price_3;bid_volume_3;ask_price_1;ask_volume_1;ask_price_2;ask_volume_2;ask_price_3;ask_volume_3;mid_price;profit_and_loss
+0;0;ASH_COATED_OSMIUM;9991;10;;;;;9995;10;;;;;9993.0;0.0
+0;0;INTARIAN_PEPPER_ROOT;10998;8;;;;;11002;8;;;;;11000.0;0.0
+0;100;ASH_COATED_OSMIUM;9990;12;;;;;9996;12;;;;;9993.0;0.0
+0;100;INTARIAN_PEPPER_ROOT;10997;7;;;;;11003;7;;;;;11000.0;0.0
+0;200;ASH_COATED_OSMIUM;9992;9;;;;;9994;9;;;;;9993.0;0.0
+0;200;INTARIAN_PEPPER_ROOT;10999;6;;;;;11001;6;;;;;11000.0;0.0

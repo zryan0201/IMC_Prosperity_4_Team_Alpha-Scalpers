@@ -1,0 +1,246 @@
+{
+  "strategy": "ROUND_5/round5_final_submit.py",
+  "timeline": "official",
+  "fillModel": "official",
+  "days": [
+    {
+      "day": 2,
+      "finalTotalPnl": 61265.0,
+      "topProducts": [
+        [
+          "PEBBLES_XL",
+          25738.0
+        ],
+        [
+          "MICROCHIP_SQUARE",
+          18318.0
+        ],
+        [
+          "ROBOT_IRONING",
+          7097.0
+        ],
+        [
+          "PEBBLES_M",
+          3510.5
+        ],
+        [
+          "GALAXY_SOUNDS_PLANETARY_RINGS",
+          2148.0
+        ],
+        [
+          "GALAXY_SOUNDS_SOLAR_FLAMES",
+          1880.0
+        ],
+        [
+          "MICROCHIP_CIRCLE",
+          -1423.0
+        ],
+        [
+          "PEBBLES_S",
+          1196.0
+        ],
+        [
+          "OXYGEN_SHAKE_CHOCOLATE",
+          840.0
+        ],
+        [
+          "ROBOT_LAUNDRY",
+          698.0
+        ]
+      ],
+      "fillStats": {
+        "aggressive_trades": 0,
+        "passive_trades": 352,
+        "aggressive_qty": 0,
+        "passive_qty": 444,
+        "clipped_orders": 0,
+        "clipped_qty": 0
+      },
+      "tradeCount": 352,
+      "logsCaptured": 0
+    },
+    {
+      "day": 3,
+      "finalTotalPnl": 8383.5,
+      "topProducts": [
+        [
+          "PEBBLES_S",
+          3630.0
+        ],
+        [
+          "ROBOT_LAUNDRY",
+          2927.0
+        ],
+        [
+          "ROBOT_IRONING",
+          2035.0
+        ],
+        [
+          "PANEL_1X2",
+          -1062.0
+        ],
+        [
+          "PEBBLES_XS",
+          1040.5
+        ],
+        [
+          "MICROCHIP_CIRCLE",
+          664.0
+        ],
+        [
+          "PEBBLES_XL",
+          -663.5
+        ],
+        [
+          "MICROCHIP_SQUARE",
+          658.0
+        ],
+        [
+          "GALAXY_SOUNDS_PLANETARY_RINGS",
+          -649.0
+        ],
+        [
+          "OXYGEN_SHAKE_MORNING_BREATH",
+          -624.0
+        ]
+      ],
+      "fillStats": {
+        "aggressive_trades": 0,
+        "passive_trades": 295,
+        "aggressive_qty": 0,
+        "passive_qty": 365,
+        "clipped_orders": 0,
+        "clipped_qty": 0
+      },
+      "tradeCount": 295,
+      "logsCaptured": 0
+    },
+    {
+      "day": 4,
+      "finalTotalPnl": 31215.5,
+      "topProducts": [
+        [
+          "MICROCHIP_SQUARE",
+          16511.0
+        ],
+        [
+          "PEBBLES_XL",
+          9592.0
+        ],
+        [
+          "MICROCHIP_CIRCLE",
+          -3350.0
+        ],
+        [
+          "ROBOT_IRONING",
+          3276.0
+        ],
+        [
+          "ROBOT_LAUNDRY",
+          1531.0
+        ],
+        [
+          "PEBBLES_S",
+          1146.0
+        ],
+        [
+          "PEBBLES_XS",
+          -1054.0
+        ],
+        [
+          "PEBBLES_M",
+          -877.0
+        ],
+        [
+          "GALAXY_SOUNDS_BLACK_HOLES",
+          717.0
+        ],
+        [
+          "SLEEP_POD_POLYESTER",
+          700.0
+        ]
+      ],
+      "fillStats": {
+        "aggressive_trades": 0,
+        "passive_trades": 249,
+        "aggressive_qty": 0,
+        "passive_qty": 311,
+        "clipped_orders": 0,
+        "clipped_qty": 0
+      },
+      "tradeCount": 249,
+      "logsCaptured": 0
+    }
+  ],
+  "overall": {
+    "totalPnl": 100864.0,
+    "productPnl": {
+      "GALAXY_SOUNDS_BLACK_HOLES": 1071.0,
+      "GALAXY_SOUNDS_DARK_MATTER": -97.0,
+      "GALAXY_SOUNDS_PLANETARY_RINGS": 1695.0,
+      "GALAXY_SOUNDS_SOLAR_FLAMES": 2219.0,
+      "GALAXY_SOUNDS_SOLAR_WINDS": 0.0,
+      "MICROCHIP_CIRCLE": -4109.0,
+      "MICROCHIP_OVAL": 0.0,
+      "MICROCHIP_RECTANGLE": -493.5,
+      "MICROCHIP_SQUARE": 35487.0,
+      "MICROCHIP_TRIANGLE": 0.0,
+      "OXYGEN_SHAKE_CHOCOLATE": 984.0,
+      "OXYGEN_SHAKE_EVENING_BREATH": 605.0,
+      "OXYGEN_SHAKE_GARLIC": -248.0,
+      "OXYGEN_SHAKE_MINT": 777.5,
+      "OXYGEN_SHAKE_MORNING_BREATH": -495.0,
+      "PANEL_1X2": -1125.0,
+      "PANEL_1X4": 0.0,
+      "PANEL_2X2": 0.0,
+      "PANEL_2X4": 0.0,
+      "PANEL_4X4": 0.0,
+      "PEBBLES_L": 0.0,
+      "PEBBLES_M": 2146.5,
+      "PEBBLES_S": 5972.0,
+      "PEBBLES_XL": 34666.5,
+      "PEBBLES_XS": -166.5,
+      "ROBOT_DISHES": 0.0,
+      "ROBOT_IRONING": 12408.0,
+      "ROBOT_LAUNDRY": 5156.0,
+      "ROBOT_MOPPING": 336.5,
+      "ROBOT_VACUUMING": -621.0,
+      "SLEEP_POD_COTTON": 0.0,
+      "SLEEP_POD_LAMB_WOOL": 0.0,
+      "SLEEP_POD_NYLON": 0.0,
+      "SLEEP_POD_POLYESTER": 817.0,
+      "SLEEP_POD_SUEDE": -150.0,
+      "SNACKPACK_CHOCOLATE": 470.0,
+      "SNACKPACK_PISTACHIO": 416.0,
+      "SNACKPACK_RASPBERRY": 1185.0,
+      "SNACKPACK_STRAWBERRY": 0.0,
+      "SNACKPACK_VANILLA": 137.0,
+      "TRANSLATOR_ASTRO_BLACK": 189.0,
+      "TRANSLATOR_ECLIPSE_CHARCOAL": -451.0,
+      "TRANSLATOR_GRAPHITE_MIST": 0.0,
+      "TRANSLATOR_SPACE_GRAY": 0.0,
+      "TRANSLATOR_VOID_BLUE": 847.0,
+      "UV_VISOR_AMBER": 0.0,
+      "UV_VISOR_MAGENTA": 499.0,
+      "UV_VISOR_ORANGE": 0.0,
+      "UV_VISOR_RED": 736.0,
+      "UV_VISOR_YELLOW": 0.0
+    },
+    "fillStats": {
+      "aggressive_trades": 0,
+      "passive_trades": 896,
+      "aggressive_qty": 0,
+      "passive_qty": 1120,
+      "clipped_orders": 0,
+      "clipped_qty": 0
+    },
+    "tradeCount": 896
+  },
+  "reproduction": {
+    "command": "python3 ROUND_5/round5_backtester.py replay ROUND_5/round5_final_submit.py --days 2 3 4 --timeline official --fill-model official",
+    "strategy_sha256": "a6d02eaef7251ab9e56e8f51a5cf49c6c076c79b976962d0707163245f58315b",
+    "backtester_sha256": "af4b8399592e962684e4d0b34db5ebd810572994efd83350c8c5becbf854e1ea",
+    "result_type": "local public-data deterministic replay; not an official competition score or out-of-sample claim",
+    "validation_date": "2026-12-03"
+  }
+}

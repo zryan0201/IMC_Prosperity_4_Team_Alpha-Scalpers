@@ -1,0 +1,3 @@
+# Preserve public CSV inputs byte-for-byte, including original line endings.
+*.csv -text
+*.csv whitespace=cr-at-eol

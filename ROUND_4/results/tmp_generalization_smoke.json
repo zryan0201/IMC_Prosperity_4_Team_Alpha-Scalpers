@@ -1,0 +1,98 @@
+{
+  "round": 4,
+  "dataRoot": "ROUND_4/Data",
+  "withFills": true,
+  "generatedAt": "2026-04-26T21:55:19.740391",
+  "profiles": [
+    {
+      "strategy": "ROUND_4/round4_v2.py",
+      "dayPnls": {
+        "1": 37255.0,
+        "2": 25718.0,
+        "3": 37514.0
+      },
+      "mean": 33495.666666666664,
+      "std": 5500.657193059349,
+      "worst": 25718.0,
+      "best": 37514.0,
+      "spread": 11796.0,
+      "worstDay": 2,
+      "bestDay": 3,
+      "worstOverMean": 0.7678008100550321,
+      "fills": {
+        "worseMean": 33495.666666666664,
+        "allMean": 33749.666666666664,
+        "noneMean": 1992.0,
+        "allMinusWorse": 254.0,
+        "worseMinusNone": 31503.666666666664
+      }
+    },
+    {
+      "strategy": "ROUND_4/round4_v1.py",
+      "dayPnls": {
+        "1": 37177.0,
+        "2": 25210.0,
+        "3": 36749.0
+      },
+      "mean": 33045.333333333336,
+      "std": 5543.17191586991,
+      "worst": 25210.0,
+      "best": 37177.0,
+      "spread": 11967.0,
+      "worstDay": 2,
+      "bestDay": 1,
+      "worstOverMean": 0.7628913815364751,
+      "fills": {
+        "worseMean": 33045.333333333336,
+        "allMean": 33416.333333333336,
+        "noneMean": 1620.3333333333333,
+        "allMinusWorse": 371.0,
+        "worseMinusNone": 31425.000000000004
+      }
+    }
+  ],
+  "leaveOneDayOut": [
+    {
+      "holdoutDay": 1,
+      "selectedStrategy": "ROUND_4/round4_v2.py",
+      "trainDays": [
+        2,
+        3
+      ],
+      "selectedTrainWorst": 25718.0,
+      "selectedTrainMean": 31616.0,
+      "selectedHoldoutPnl": 37255.0,
+      "bestHoldoutStrategy": "ROUND_4/round4_v2.py",
+      "bestHoldoutPnl": 37255.0,
+      "regret": 0.0
+    },
+    {
+      "holdoutDay": 2,
+      "selectedStrategy": "ROUND_4/round4_v2.py",
+      "trainDays": [
+        1,
+        3
+      ],
+      "selectedTrainWorst": 37255.0,
+      "selectedTrainMean": 37384.5,
+      "selectedHoldoutPnl": 25718.0,
+      "bestHoldoutStrategy": "ROUND_4/round4_v2.py",
+      "bestHoldoutPnl": 25718.0,
+      "regret": 0.0
+    },
+    {
+      "holdoutDay": 3,
+      "selectedStrategy": "ROUND_4/round4_v2.py",
+      "trainDays": [
+        1,
+        2
+      ],
+      "selectedTrainWorst": 25718.0,
+      "selectedTrainMean": 31486.5,
+      "selectedHoldoutPnl": 37514.0,
+      "bestHoldoutStrategy": "ROUND_4/round4_v2.py",
+      "bestHoldoutPnl": 37514.0,
+      "regret": 0.0
+    }
+  ]
+}

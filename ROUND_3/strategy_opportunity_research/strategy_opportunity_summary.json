@@ -1,0 +1,295 @@
+{
+  "base_iv": 0.23325503571611605,
+  "cash_signal_summary": [
+    {
+      "product": "HYDROGEL_PACK",
+      "horizon": 5,
+      "beta_future_vs_dev": -0.009160415888192214,
+      "gross_mean_reversion_edge": 0.22214440553610137,
+      "half_spread_cost": 7.860330165082542,
+      "gross_minus_half_spread": -7.63818575954644
+    },
+    {
+      "product": "HYDROGEL_PACK",
+      "horizon": 10,
+      "beta_future_vs_dev": -0.017617812312180344,
+      "gross_mean_reversion_edge": 0.4397897897897898,
+      "half_spread_cost": 7.860260260260261,
+      "gross_minus_half_spread": -7.420470470470471
+    },
+    {
+      "product": "HYDROGEL_PACK",
+      "horizon": 20,
+      "beta_future_vs_dev": -0.03389531054287996,
+      "gross_mean_reversion_edge": 0.8543921175684702,
+      "half_spread_cost": 7.860120240480962,
+      "gross_minus_half_spread": -7.005728122912491
+    },
+    {
+      "product": "VELVETFRUIT_EXTRACT",
+      "horizon": 5,
+      "beta_future_vs_dev": -0.009045410717700752,
+      "gross_mean_reversion_edge": 0.08537602134400533,
+      "half_spread_cost": 2.494097048524262,
+      "gross_minus_half_spread": -2.4087210271802566
+    },
+    {
+      "product": "VELVETFRUIT_EXTRACT",
+      "horizon": 10,
+      "beta_future_vs_dev": -0.01721063827091791,
+      "gross_mean_reversion_edge": 0.162012012012012,
+      "half_spread_cost": 2.493993993993994,
+      "gross_minus_half_spread": -2.331981981981982
+    },
+    {
+      "product": "VELVETFRUIT_EXTRACT",
+      "horizon": 20,
+      "beta_future_vs_dev": -0.033896100608162595,
+      "gross_mean_reversion_edge": 0.3301937207748831,
+      "half_spread_cost": 2.4939712758851034,
+      "gross_minus_half_spread": -2.16377755511022
+    }
+  ],
+  "option_residual_summary": [
+    {
+      "symbol": "VEV_4000",
+      "strike": 4000,
+      "spread_mean": 20.813466666666667,
+      "residual_std": 0.8286752480649828,
+      "residual_mean": 0.01169999999999574
+    },
+    {
+      "symbol": "VEV_4500",
+      "strike": 4500,
+      "spread_mean": 15.852666666666666,
+      "residual_std": 0.7588942030814501,
+      "residual_mean": 0.01140080913189983
+    },
+    {
+      "symbol": "VEV_5000",
+      "strike": 5000,
+      "spread_mean": 6.043333333333333,
+      "residual_std": 0.7014418560949205,
+      "residual_mean": 0.021479162473663927
+    },
+    {
+      "symbol": "VEV_5100",
+      "strike": 5100,
+      "spread_mean": 4.295833333333333,
+      "residual_std": 1.3876983352303809,
+      "residual_mean": -0.3657314373495757
+    },
+    {
+      "symbol": "VEV_5200",
+      "strike": 5200,
+      "spread_mean": 2.888133333333333,
+      "residual_std": 1.6402849597275175,
+      "residual_mean": 0.02456510773598002
+    },
+    {
+      "symbol": "VEV_5300",
+      "strike": 5300,
+      "spread_mean": 2.1068,
+      "residual_std": 1.5132048366284931,
+      "residual_mean": 0.6887897228365448
+    },
+    {
+      "symbol": "VEV_5400",
+      "strike": 5400,
+      "spread_mean": 1.3814333333333333,
+      "residual_std": 1.4652047110015956,
+      "residual_mean": -2.3681715994791874
+    },
+    {
+      "symbol": "VEV_5500",
+      "strike": 5500,
+      "spread_mean": 1.1497666666666666,
+      "residual_std": 0.6593634267107031,
+      "residual_mean": 0.7090006046233452
+    },
+    {
+      "symbol": "VEV_6000",
+      "strike": 6000,
+      "spread_mean": 1.0,
+      "residual_std": 0.0010748147353052695,
+      "residual_mean": 0.4988946118973237
+    },
+    {
+      "symbol": "VEV_6500",
+      "strike": 6500,
+      "spread_mean": 1.0,
+      "residual_std": 5.380402261846631e-09,
+      "residual_mean": 0.4999999965848354
+    }
+  ],
+  "passive_markout_summary": [
+    {
+      "symbol": "VEV_4000",
+      "trade_count": 464,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 20.85991379310345,
+      "markout_1": 10.463362068965518,
+      "win_rate_1": 0.9978448275862069,
+      "markout_5": 10.300646551724139,
+      "win_rate_5": 1.0,
+      "markout_10": 10.199784017278617,
+      "win_rate_10": 0.9978448275862069,
+      "markout_20": 10.045553145336225,
+      "win_rate_20": 0.978448275862069
+    },
+    {
+      "symbol": "HYDROGEL_PACK",
+      "trade_count": 1010,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 15.736633663366337,
+      "markout_1": 7.921704658077304,
+      "win_rate_1": 0.9881188118811881,
+      "markout_5": 7.936570862239841,
+      "win_rate_5": 0.9564356435643564,
+      "markout_10": 7.8602576808721505,
+      "win_rate_10": 0.8920792079207921,
+      "markout_20": 8.103072348860257,
+      "win_rate_20": 0.810891089108911
+    },
+    {
+      "symbol": "VELVETFRUIT_EXTRACT",
+      "trade_count": 1372,
+      "known_side_fraction": 0.9956268221574344,
+      "avg_spread_at_trade": 4.529282576866764,
+      "markout_1": 1.9831625183016106,
+      "win_rate_1": 0.8513909224011713,
+      "markout_5": 2.0161054172767203,
+      "win_rate_5": 0.7796486090775988,
+      "markout_10": 1.982796486090776,
+      "win_rate_10": 0.7181551976573939,
+      "markout_20": 1.9315519765739384,
+      "win_rate_20": 0.6588579795021962
+    },
+    {
+      "symbol": "VEV_5200",
+      "trade_count": 18,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 1.9444444444444444,
+      "markout_1": 1.1111111111111112,
+      "win_rate_1": 0.8888888888888888,
+      "markout_5": 0.7777777777777778,
+      "win_rate_5": 0.8888888888888888,
+      "markout_10": 0.9722222222222222,
+      "win_rate_10": 0.7777777777777778,
+      "markout_20": 1.5,
+      "win_rate_20": 0.6111111111111112
+    },
+    {
+      "symbol": "VEV_5300",
+      "trade_count": 121,
+      "known_side_fraction": 0.9917355371900827,
+      "avg_spread_at_trade": 1.9583333333333333,
+      "markout_1": 0.7541666666666667,
+      "win_rate_1": 0.7916666666666666,
+      "markout_5": 0.725,
+      "win_rate_5": 0.6583333333333333,
+      "markout_10": 0.7,
+      "win_rate_10": 0.6083333333333333,
+      "markout_20": 0.5958333333333333,
+      "win_rate_20": 0.525
+    },
+    {
+      "symbol": "VEV_5400",
+      "trade_count": 225,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 1.2577777777777779,
+      "markout_1": 0.5733333333333334,
+      "win_rate_1": 0.8888888888888888,
+      "markout_5": 0.5933333333333334,
+      "win_rate_5": 0.8355555555555556,
+      "markout_10": 0.5466666666666666,
+      "win_rate_10": 0.7244444444444444,
+      "markout_20": 0.6066666666666667,
+      "win_rate_20": 0.6844444444444444
+    },
+    {
+      "symbol": "VEV_5500",
+      "trade_count": 267,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 1.0936329588014981,
+      "markout_1": 0.5168539325842697,
+      "win_rate_1": 0.9550561797752809,
+      "markout_5": 0.5224719101123596,
+      "win_rate_5": 0.9363295880149812,
+      "markout_10": 0.5187265917602997,
+      "win_rate_10": 0.9101123595505618,
+      "markout_20": 0.5374531835205992,
+      "win_rate_20": 0.8426966292134831
+    },
+    {
+      "symbol": "VEV_4500",
+      "trade_count": 1,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 7.0,
+      "markout_1": -4.0,
+      "win_rate_1": 0.0,
+      "markout_5": 1.0,
+      "win_rate_5": 1.0,
+      "markout_10": 0.5,
+      "win_rate_10": 1.0,
+      "markout_20": -5.5,
+      "win_rate_20": 0.0
+    },
+    {
+      "symbol": "VEV_6000",
+      "trade_count": 284,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 1.0,
+      "markout_1": 0.5,
+      "win_rate_1": 1.0,
+      "markout_5": 0.5,
+      "win_rate_5": 1.0,
+      "markout_10": 0.5,
+      "win_rate_10": 1.0,
+      "markout_20": 0.5,
+      "win_rate_20": 1.0
+    },
+    {
+      "symbol": "VEV_6500",
+      "trade_count": 284,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 1.0,
+      "markout_1": 0.5,
+      "win_rate_1": 1.0,
+      "markout_5": 0.5,
+      "win_rate_5": 1.0,
+      "markout_10": 0.5,
+      "win_rate_10": 1.0,
+      "markout_20": 0.5,
+      "win_rate_20": 1.0
+    },
+    {
+      "symbol": "VEV_5000",
+      "trade_count": 1,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 2.0,
+      "markout_1": -2.0,
+      "win_rate_1": 0.0,
+      "markout_5": 0.5,
+      "win_rate_5": 1.0,
+      "markout_10": 0.0,
+      "win_rate_10": 0.0,
+      "markout_20": -6.0,
+      "win_rate_20": 0.0
+    },
+    {
+      "symbol": "VEV_5100",
+      "trade_count": 1,
+      "known_side_fraction": 1.0,
+      "avg_spread_at_trade": 2.0,
+      "markout_1": -1.0,
+      "win_rate_1": 0.0,
+      "markout_5": 1.0,
+      "win_rate_5": 1.0,
+      "markout_10": 0.0,
+      "win_rate_10": 0.0,
+      "markout_20": -4.5,
+      "win_rate_20": 0.0
+    }
+  ]
+}

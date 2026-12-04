@@ -1,0 +1,58 @@
+{
+  "strategy": "ROUND_5/round5_v15.py",
+  "days": [
+    4
+  ],
+  "stepCount": 3000,
+  "eventCount": 820,
+  "gateEventCount": 497,
+  "missReasonCounts": {
+    "no_opposing_tape": 794,
+    "quote_too_far": 2,
+    "inside_spread_no_fill": 3,
+    "insufficient_flow_after_costs": 1,
+    "queue_blocked": 1
+  },
+  "gateReasonCounts": {
+    "cadence": 173,
+    "cooldown": 297,
+    "pre_open": 27
+  },
+  "gateTypeCounts": {
+    "gate_closed_with_activity": 60,
+    "gate_closed_during_move": 306,
+    "late_by_steps": 131
+  },
+  "products": [
+    {
+      "product": "MICROCHIP_SQUARE",
+      "passive_miss_count": 59,
+      "passive_miss_qty": 59,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": 2.492,
+      "gate_event_count": 311,
+      "dominant_gate_reason": "cooldown",
+      "late_by_steps_count": 91
+    },
+    {
+      "product": "SNACKPACK_CHOCOLATE",
+      "passive_miss_count": 599,
+      "passive_miss_qty": 599,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -0.363,
+      "gate_event_count": 133,
+      "dominant_gate_reason": "cadence",
+      "late_by_steps_count": 28
+    },
+    {
+      "product": "TRANSLATOR_ECLIPSE_CHARCOAL",
+      "passive_miss_count": 143,
+      "passive_miss_qty": 143,
+      "dominant_miss_reason": "no_opposing_tape",
+      "avg_signed_future_move_3": -13.622,
+      "gate_event_count": 53,
+      "dominant_gate_reason": "cooldown",
+      "late_by_steps_count": 12
+    }
+  ]
+}
